@@ -575,6 +575,7 @@ dependencies = [
 name = "devshortcutcoach"
 version = "0.1.0"
 dependencies = [
+ "dirs",
  "reqwest 0.12.28",
  "rusqlite",
  "serde",

@@ -1,31 +1,72 @@
-import type { Component } from "solid-js";
+import { onMount } from "solid-js";
+import SearchBar from "./components/SearchBar";
+import ContextBanner from "./components/ContextBanner";
+import ToolTabs from "./components/ToolTabs";
+import ShortcutList from "./components/ShortcutList";
+import SettingsPanel from "./components/SettingsPanel";
+import { useContext } from "./stores/context";
+import { useShortcuts } from "./stores/shortcuts";
+import { useSettings } from "./stores/settings";
 
-const App: Component = () => {
+export default function App() {
+  const { context, detectedToolId, loading: ctxLoading, fetchContext } = useContext();
+  const { tools, selectedToolId, categories, shortcuts, loadingShortcuts, loadTools, selectTool, search } = useShortcuts();
+  const { config, showSettings, loadConfig, updateConfig, toggleSettings, setShowSettings } = useSettings();
+
+  onMount(async () => {
+    await Promise.all([loadTools(), fetchContext(), loadConfig()]);
+    const toolId = detectedToolId();
+    if (toolId && tools().some(t => t.id === toolId)) {
+      selectTool(toolId);
+    } else if (tools().length > 0) {
+      selectTool(tools()[0].id);
+    }
+  });
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape") {
+      if (showSettings()) {
+        setShowSettings(false);
+      }
+    }
+  };
+
   return (
-    <div class="flex flex-col h-screen bg-[var(--bg-primary)]">
-      {/* Custom title bar */}
-      <div
-        data-tauri-drag-region
-        class="flex items-center justify-between h-8 px-3 bg-[var(--bg-secondary)] select-none"
-      >
-        <span class="text-xs text-[var(--text-secondary)]">
-          DevShortcutCoach
-        </span>
-      </div>
+    <div
+      class="h-screen flex flex-col overflow-hidden relative"
+      style={{ background: "var(--bg-primary)", color: "var(--text-primary)" }}
+      onKeyDown={handleKeyDown}
+    >
+      {/* Draggable titlebar area */}
+      <div data-tauri-drag-region class="h-6 flex-shrink-0" style={{ background: "var(--bg-secondary)" }} />
 
-      {/* Main content */}
-      <div class="flex-1 flex items-center justify-center p-4">
-        <div class="text-center">
-          <h1 class="text-2xl font-bold text-[var(--text-primary)] mb-2">
-            DevShortcutCoach
-          </h1>
-          <p class="text-sm text-[var(--text-secondary)]">
-            Ready to learn shortcuts
-          </p>
-        </div>
+      <SearchBar
+        detectedTool={detectedToolId()}
+        onSearch={search}
+        onSettingsClick={toggleSettings}
+      />
+      <ContextBanner context={context()} loading={ctxLoading()} />
+      <ToolTabs
+        tools={tools()}
+        selectedId={selectedToolId()}
+        onSelect={selectTool}
+      />
+      <ShortcutList
+        categories={categories()}
+        shortcuts={shortcuts()}
+        loading={loadingShortcuts()}
+      />
+      <SettingsPanel
+        config={config()}
+        show={showSettings()}
+        onSave={updateConfig}
+        onClose={() => setShowSettings(false)}
+      />
+
+      {/* Footer */}
+      <div class="px-4 py-1.5 text-xs flex-shrink-0 border-t" style={{ "border-color": "var(--border)", color: "var(--text-muted)", background: "var(--bg-secondary)" }}>
+        Search to filter | Esc to close | {shortcuts().length} shortcuts
       </div>
     </div>
   );
-};
-
-export default App;
+}
