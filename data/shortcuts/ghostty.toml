@@ -1,0 +1,253 @@
+[tool]
+id = "ghostty"
+name = "Ghostty"
+
+# ==========================
+# Categories
+# ==========================
+
+[[categories]]
+id = "window"
+name = "ウィンドウ操作"
+name_en = "Window Management"
+
+[[categories]]
+id = "tab"
+name = "タブ操作"
+name_en = "Tab Management"
+
+[[categories]]
+id = "split"
+name = "分割操作"
+name_en = "Split Management"
+
+[[categories]]
+id = "font"
+name = "フォント操作"
+name_en = "Font"
+
+[[categories]]
+id = "clipboard"
+name = "クリップボード"
+name_en = "Clipboard"
+
+[[categories]]
+id = "misc"
+name = "その他"
+name_en = "Miscellaneous"
+
+# ==========================
+# Shortcuts
+# ==========================
+
+# --- Window ---
+
+[[shortcuts]]
+keys = "Cmd+N"
+action = "新規ウィンドウ"
+action_en = "New window"
+category = "window"
+difficulty = 1
+tags = ["window", "new"]
+
+[[shortcuts]]
+keys = "Cmd+Shift+W"
+action = "ウィンドウを閉じる"
+action_en = "Close window"
+category = "window"
+difficulty = 1
+tags = ["window", "close"]
+
+[[shortcuts]]
+keys = "Cmd+W"
+action = "サーフェスを閉じる"
+action_en = "Close surface (tab/split)"
+category = "window"
+difficulty = 1
+tags = ["close", "surface"]
+
+# --- Tab ---
+
+[[shortcuts]]
+keys = "Cmd+T"
+action = "新規タブ"
+action_en = "New tab"
+category = "tab"
+difficulty = 1
+tags = ["tab", "new"]
+
+[[shortcuts]]
+keys = "Cmd+Shift+]"
+action = "次のタブ"
+action_en = "Next tab"
+category = "tab"
+difficulty = 1
+tags = ["tab", "next"]
+
+[[shortcuts]]
+keys = "Cmd+Shift+["
+action = "前のタブ"
+action_en = "Previous tab"
+category = "tab"
+difficulty = 1
+tags = ["tab", "previous"]
+
+[[shortcuts]]
+keys = "Cmd+1"
+action = "タブ1に移動"
+action_en = "Go to tab 1"
+category = "tab"
+difficulty = 1
+tags = ["tab", "switch"]
+
+[[shortcuts]]
+keys = "Cmd+9"
+action = "最後のタブに移動"
+action_en = "Go to last tab"
+category = "tab"
+difficulty = 2
+tags = ["tab", "switch", "last"]
+
+# --- Split ---
+
+[[shortcuts]]
+keys = "Cmd+D"
+action = "右に分割"
+action_en = "Split right"
+category = "split"
+difficulty = 1
+tags = ["split", "vertical"]
+
+[[shortcuts]]
+keys = "Cmd+Shift+D"
+action = "下に分割"
+action_en = "Split down"
+category = "split"
+difficulty = 1
+tags = ["split", "horizontal"]
+
+[[shortcuts]]
+keys = "Cmd+Opt+Arrow"
+action = "分割ペイン移動"
+action_en = "Move to split in direction"
+category = "split"
+difficulty = 2
+tags = ["split", "navigate"]
+
+[[shortcuts]]
+keys = "Cmd+Ctrl+Arrow"
+action = "分割サイズ変更"
+action_en = "Resize split"
+category = "split"
+difficulty = 2
+tags = ["split", "resize"]
+
+[[shortcuts]]
+keys = "Cmd+Shift+Enter"
+action = "分割の最大化切替"
+action_en = "Toggle split zoom"
+category = "split"
+difficulty = 2
+tags = ["split", "zoom", "maximize"]
+
+[[shortcuts]]
+keys = "Cmd+Ctrl+Shift+="
+action = "分割を均等化"
+action_en = "Equalize splits"
+category = "split"
+difficulty = 2
+tags = ["split", "equalize"]
+
+# --- Font ---
+
+[[shortcuts]]
+keys = "Cmd+="
+action = "フォント拡大"
+action_en = "Increase font size"
+category = "font"
+difficulty = 1
+tags = ["font", "zoom", "increase"]
+
+[[shortcuts]]
+keys = "Cmd+-"
+action = "フォント縮小"
+action_en = "Decrease font size"
+category = "font"
+difficulty = 1
+tags = ["font", "zoom", "decrease"]
+
+[[shortcuts]]
+keys = "Cmd+0"
+action = "フォントリセット"
+action_en = "Reset font size"
+category = "font"
+difficulty = 1
+tags = ["font", "reset"]
+
+# --- Clipboard ---
+
+[[shortcuts]]
+keys = "Cmd+C"
+action = "コピー"
+action_en = "Copy"
+category = "clipboard"
+difficulty = 1
+tags = ["copy", "clipboard"]
+
+[[shortcuts]]
+keys = "Cmd+V"
+action = "ペースト"
+action_en = "Paste"
+category = "clipboard"
+difficulty = 1
+tags = ["paste", "clipboard"]
+
+[[shortcuts]]
+keys = "Cmd+Shift+V"
+action = "高度なペースト"
+action_en = "Paste from clipboard (advanced)"
+category = "clipboard"
+difficulty = 2
+tags = ["paste", "clipboard", "advanced"]
+
+# --- Misc ---
+
+[[shortcuts]]
+keys = "Cmd+Shift+,"
+action = "設定リロード"
+action_en = "Reload configuration"
+category = "misc"
+difficulty = 2
+tags = ["config", "reload"]
+
+[[shortcuts]]
+keys = "Cmd+Ctrl+F"
+action = "フルスクリーン切替"
+action_en = "Toggle fullscreen"
+category = "misc"
+difficulty = 1
+tags = ["fullscreen", "toggle"]
+
+[[shortcuts]]
+keys = "Cmd+K"
+action = "画面クリア"
+action_en = "Clear screen"
+category = "misc"
+difficulty = 1
+tags = ["clear", "screen"]
+
+[[shortcuts]]
+keys = "Cmd+,"
+action = "設定を開く"
+action_en = "Open configuration"
+category = "misc"
+difficulty = 1
+tags = ["config", "settings"]
+
+[[shortcuts]]
+keys = "Cmd+Q"
+action = "Ghosttyを終了"
+action_en = "Quit Ghostty"
+category = "misc"
+difficulty = 1
+tags = ["quit", "exit"]

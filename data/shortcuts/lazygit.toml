@@ -1,0 +1,552 @@
+[tool]
+id = "lazygit"
+name = "Lazygit"
+
+# ==========================
+# Categories
+# ==========================
+
+[[categories]]
+id = "file_operations"
+name = "ファイル操作"
+name_en = "File Operations"
+
+[[categories]]
+id = "commit_operations"
+name = "コミット操作"
+name_en = "Commit Operations"
+
+[[categories]]
+id = "branch_operations"
+name = "ブランチ操作"
+name_en = "Branch Operations"
+
+[[categories]]
+id = "stash"
+name = "スタッシュ"
+name_en = "Stash"
+
+[[categories]]
+id = "remote"
+name = "リモート操作"
+name_en = "Remote Operations"
+
+[[categories]]
+id = "navigation"
+name = "パネル移動"
+name_en = "Navigation"
+
+[[categories]]
+id = "diff"
+name = "差分表示"
+name_en = "Diff"
+
+[[categories]]
+id = "misc"
+name = "その他"
+name_en = "Miscellaneous"
+
+# ==========================
+# Shortcuts
+# ==========================
+
+# --- Navigation ---
+
+[[shortcuts]]
+keys = "1"
+action = "Statusパネル"
+action_en = "Status panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "status"]
+
+[[shortcuts]]
+keys = "2"
+action = "Filesパネル"
+action_en = "Files panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "files"]
+
+[[shortcuts]]
+keys = "3"
+action = "Branchesパネル"
+action_en = "Branches panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "branches"]
+
+[[shortcuts]]
+keys = "4"
+action = "Commitsパネル"
+action_en = "Commits panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "commits"]
+
+[[shortcuts]]
+keys = "5"
+action = "Stashパネル"
+action_en = "Stash panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "stash"]
+
+[[shortcuts]]
+keys = "Tab"
+action = "次のパネル"
+action_en = "Next panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "next"]
+
+[[shortcuts]]
+keys = "Shift+Tab"
+action = "前のパネル"
+action_en = "Previous panel"
+category = "navigation"
+difficulty = 1
+tags = ["panel", "previous"]
+
+[[shortcuts]]
+keys = "[ / ]"
+action = "サイドパネル切替"
+action_en = "Switch side panel tabs"
+category = "navigation"
+difficulty = 2
+tags = ["panel", "side", "tab"]
+
+[[shortcuts]]
+keys = "h / l"
+action = "左右スクロール"
+action_en = "Scroll left/right"
+category = "navigation"
+difficulty = 1
+tags = ["scroll", "horizontal"]
+
+[[shortcuts]]
+keys = "j / k"
+action = "上下移動"
+action_en = "Move up/down"
+category = "navigation"
+difficulty = 1
+tags = ["move", "up", "down"]
+
+# --- File Operations ---
+
+[[shortcuts]]
+keys = "Space"
+action = "ステージ切替"
+action_en = "Toggle staging"
+category = "file_operations"
+context = "files_panel"
+difficulty = 1
+tags = ["stage", "toggle"]
+
+[[shortcuts]]
+keys = "a"
+action = "全てステージ/解除"
+action_en = "Stage/unstage all"
+category = "file_operations"
+context = "files_panel"
+difficulty = 1
+tags = ["stage", "all"]
+
+[[shortcuts]]
+keys = "d"
+action = "変更を破棄"
+action_en = "Discard changes"
+category = "file_operations"
+context = "files_panel"
+difficulty = 2
+tags = ["discard", "changes"]
+
+[[shortcuts]]
+keys = "e"
+action = "ファイルを編集"
+action_en = "Edit file"
+category = "file_operations"
+context = "files_panel"
+difficulty = 1
+tags = ["edit", "file"]
+
+[[shortcuts]]
+keys = "o"
+action = "ファイルを開く"
+action_en = "Open file"
+category = "file_operations"
+context = "files_panel"
+difficulty = 1
+tags = ["open", "file"]
+
+[[shortcuts]]
+keys = "i"
+action = "gitignoreに追加"
+action_en = "Add to .gitignore"
+category = "file_operations"
+context = "files_panel"
+difficulty = 2
+tags = ["gitignore", "ignore"]
+
+[[shortcuts]]
+keys = "Enter"
+action = "行単位ステージ"
+action_en = "Stage individual lines/hunks"
+category = "file_operations"
+context = "files_panel"
+difficulty = 2
+tags = ["stage", "lines", "hunks"]
+
+[[shortcuts]]
+keys = "S"
+action = "Git Stash保存"
+action_en = "Stash changes"
+category = "file_operations"
+context = "files_panel"
+difficulty = 2
+tags = ["stash", "save"]
+
+# --- Commit Operations ---
+
+[[shortcuts]]
+keys = "c"
+action = "コミット"
+action_en = "Commit"
+category = "commit_operations"
+context = "files_panel"
+difficulty = 1
+tags = ["commit"]
+
+[[shortcuts]]
+keys = "A"
+action = "最後のコミット修正"
+action_en = "Amend last commit"
+category = "commit_operations"
+context = "files_panel"
+difficulty = 2
+tags = ["commit", "amend"]
+
+[[shortcuts]]
+keys = "C"
+action = "エディタでコミット"
+action_en = "Commit with editor"
+category = "commit_operations"
+context = "files_panel"
+difficulty = 2
+tags = ["commit", "editor"]
+
+[[shortcuts]]
+keys = "s"
+action = "コミットをsquash"
+action_en = "Squash commit"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 2
+tags = ["squash", "commit"]
+
+[[shortcuts]]
+keys = "f"
+action = "コミットにfixup"
+action_en = "Fixup commit"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 2
+tags = ["fixup", "commit"]
+
+[[shortcuts]]
+keys = "r"
+action = "コミットをreword"
+action_en = "Reword commit message"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 2
+tags = ["reword", "message"]
+
+[[shortcuts]]
+keys = "d"
+action = "コミットを削除"
+action_en = "Drop commit"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 3
+tags = ["drop", "commit", "delete"]
+
+[[shortcuts]]
+keys = "e"
+action = "コミットを編集"
+action_en = "Edit commit"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 3
+tags = ["edit", "commit", "rebase"]
+
+[[shortcuts]]
+keys = "g"
+action = "リセットオプション"
+action_en = "Reset options"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 3
+tags = ["reset", "options"]
+
+[[shortcuts]]
+keys = "t"
+action = "タグを作成"
+action_en = "Create tag"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 2
+tags = ["tag", "create"]
+
+[[shortcuts]]
+keys = "T"
+action = "タグを削除"
+action_en = "Delete tag"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 2
+tags = ["tag", "delete"]
+
+[[shortcuts]]
+keys = "y"
+action = "コミットハッシュコピー"
+action_en = "Copy commit hash"
+category = "commit_operations"
+context = "commits_panel"
+difficulty = 1
+tags = ["copy", "hash"]
+
+# --- Branch Operations ---
+
+[[shortcuts]]
+keys = "n"
+action = "新規ブランチ"
+action_en = "New branch"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 1
+tags = ["branch", "new", "create"]
+
+[[shortcuts]]
+keys = "Space"
+action = "ブランチ切替"
+action_en = "Checkout branch"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 1
+tags = ["checkout", "switch"]
+
+[[shortcuts]]
+keys = "d"
+action = "ブランチ削除"
+action_en = "Delete branch"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 2
+tags = ["branch", "delete"]
+
+[[shortcuts]]
+keys = "r"
+action = "リベース"
+action_en = "Rebase onto branch"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 3
+tags = ["rebase", "branch"]
+
+[[shortcuts]]
+keys = "M"
+action = "マージ"
+action_en = "Merge into current branch"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 2
+tags = ["merge", "branch"]
+
+[[shortcuts]]
+keys = "R"
+action = "ブランチ名変更"
+action_en = "Rename branch"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 2
+tags = ["rename", "branch"]
+
+[[shortcuts]]
+keys = "u"
+action = "上流ブランチ設定"
+action_en = "Set upstream"
+category = "branch_operations"
+context = "branches_panel"
+difficulty = 3
+tags = ["upstream", "set"]
+
+# --- Stash ---
+
+[[shortcuts]]
+keys = "Space"
+action = "スタッシュ適用"
+action_en = "Apply stash"
+category = "stash"
+context = "stash_panel"
+difficulty = 1
+tags = ["stash", "apply"]
+
+[[shortcuts]]
+keys = "g"
+action = "スタッシュをpop"
+action_en = "Pop stash"
+category = "stash"
+context = "stash_panel"
+difficulty = 1
+tags = ["stash", "pop"]
+
+[[shortcuts]]
+keys = "d"
+action = "スタッシュ削除"
+action_en = "Drop stash"
+category = "stash"
+context = "stash_panel"
+difficulty = 2
+tags = ["stash", "drop", "delete"]
+
+[[shortcuts]]
+keys = "n"
+action = "新規ブランチに適用"
+action_en = "Apply stash to new branch"
+category = "stash"
+context = "stash_panel"
+difficulty = 2
+tags = ["stash", "branch", "new"]
+
+# --- Remote ---
+
+[[shortcuts]]
+keys = "p"
+action = "プル"
+action_en = "Pull"
+category = "remote"
+context = "files_panel"
+difficulty = 1
+tags = ["pull", "fetch"]
+
+[[shortcuts]]
+keys = "P"
+action = "プッシュ"
+action_en = "Push"
+category = "remote"
+context = "files_panel"
+difficulty = 1
+tags = ["push"]
+
+[[shortcuts]]
+keys = "f"
+action = "フェッチ"
+action_en = "Fetch"
+category = "remote"
+context = "files_panel"
+difficulty = 1
+tags = ["fetch"]
+
+[[shortcuts]]
+keys = "F"
+action = "強制プッシュ"
+action_en = "Force push"
+category = "remote"
+context = "files_panel"
+difficulty = 3
+tags = ["push", "force"]
+
+# --- Diff ---
+
+[[shortcuts]]
+keys = "Enter"
+action = "差分を展開"
+action_en = "Expand file diff"
+category = "diff"
+context = "files_panel"
+difficulty = 1
+tags = ["diff", "expand"]
+
+[[shortcuts]]
+keys = "W"
+action = "空白差分切替"
+action_en = "Toggle whitespace in diff"
+category = "diff"
+context = "files_panel"
+difficulty = 2
+tags = ["diff", "whitespace"]
+
+[[shortcuts]]
+keys = "C-d"
+action = "差分モード切替"
+action_en = "Toggle diff mode"
+category = "diff"
+difficulty = 3
+tags = ["diff", "mode"]
+
+# --- Misc ---
+
+[[shortcuts]]
+keys = "q"
+action = "終了"
+action_en = "Quit"
+category = "misc"
+difficulty = 1
+tags = ["quit", "exit"]
+
+[[shortcuts]]
+keys = "x"
+action = "メニューを開く"
+action_en = "Open menu"
+category = "misc"
+difficulty = 1
+tags = ["menu", "options"]
+
+[[shortcuts]]
+keys = "z"
+action = "元に戻す"
+action_en = "Undo (via reflog)"
+category = "misc"
+difficulty = 2
+tags = ["undo", "reflog"]
+
+[[shortcuts]]
+keys = "Z"
+action = "やり直し"
+action_en = "Redo (via reflog)"
+category = "misc"
+difficulty = 2
+tags = ["redo", "reflog"]
+
+[[shortcuts]]
+keys = "/"
+action = "フィルタ検索"
+action_en = "Filter/search"
+category = "misc"
+difficulty = 1
+tags = ["search", "filter"]
+
+[[shortcuts]]
+keys = "+"
+action = "差分コンテキスト増"
+action_en = "Increase diff context"
+category = "misc"
+difficulty = 3
+tags = ["diff", "context", "increase"]
+
+[[shortcuts]]
+keys = "-"
+action = "差分コンテキスト減"
+action_en = "Decrease diff context"
+category = "misc"
+difficulty = 3
+tags = ["diff", "context", "decrease"]
+
+[[shortcuts]]
+keys = "?"
+action = "キーバインド表示"
+action_en = "Show keybindings"
+category = "misc"
+difficulty = 1
+tags = ["help", "keybindings"]

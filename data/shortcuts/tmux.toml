@@ -1,0 +1,371 @@
+[tool]
+id = "tmux"
+name = "tmux"
+
+# ==========================
+# Categories
+# ==========================
+
+[[categories]]
+id = "session"
+name = "セッション操作"
+name_en = "Session Management"
+
+[[categories]]
+id = "window"
+name = "ウィンドウ操作"
+name_en = "Window Management"
+
+[[categories]]
+id = "pane"
+name = "ペイン操作"
+name_en = "Pane Management"
+
+[[categories]]
+id = "copy_mode"
+name = "コピーモード"
+name_en = "Copy Mode"
+
+[[categories]]
+id = "misc"
+name = "その他"
+name_en = "Miscellaneous"
+
+# ==========================
+# Shortcuts (prefix = C-b)
+# ==========================
+
+# --- Session ---
+
+[[shortcuts]]
+keys = "C-b d"
+action = "セッション切断"
+action_en = "Detach from session"
+category = "session"
+difficulty = 1
+tags = ["session", "detach"]
+
+[[shortcuts]]
+keys = "C-b $"
+action = "セッション名変更"
+action_en = "Rename session"
+category = "session"
+difficulty = 2
+tags = ["session", "rename"]
+
+[[shortcuts]]
+keys = "C-b s"
+action = "セッション一覧"
+action_en = "List sessions"
+category = "session"
+difficulty = 1
+tags = ["session", "list"]
+
+[[shortcuts]]
+keys = "C-b ("
+action = "前のセッション"
+action_en = "Previous session"
+category = "session"
+difficulty = 2
+tags = ["session", "previous"]
+
+[[shortcuts]]
+keys = "C-b )"
+action = "次のセッション"
+action_en = "Next session"
+category = "session"
+difficulty = 2
+tags = ["session", "next"]
+
+[[shortcuts]]
+keys = "C-b L"
+action = "最後のセッションへ"
+action_en = "Switch to last session"
+category = "session"
+difficulty = 2
+tags = ["session", "last", "switch"]
+
+# --- Window ---
+
+[[shortcuts]]
+keys = "C-b c"
+action = "新規ウィンドウ"
+action_en = "Create new window"
+category = "window"
+difficulty = 1
+tags = ["window", "new", "create"]
+
+[[shortcuts]]
+keys = "C-b &"
+action = "ウィンドウ削除"
+action_en = "Kill current window"
+category = "window"
+difficulty = 1
+tags = ["window", "kill", "close"]
+
+[[shortcuts]]
+keys = "C-b ,"
+action = "ウィンドウ名変更"
+action_en = "Rename current window"
+category = "window"
+difficulty = 1
+tags = ["window", "rename"]
+
+[[shortcuts]]
+keys = "C-b n"
+action = "次のウィンドウ"
+action_en = "Next window"
+category = "window"
+difficulty = 1
+tags = ["window", "next"]
+
+[[shortcuts]]
+keys = "C-b p"
+action = "前のウィンドウ"
+action_en = "Previous window"
+category = "window"
+difficulty = 1
+tags = ["window", "previous"]
+
+[[shortcuts]]
+keys = "C-b 0-9"
+action = "番号でウィンドウ選択"
+action_en = "Select window by number"
+category = "window"
+difficulty = 1
+tags = ["window", "select", "number"]
+
+[[shortcuts]]
+keys = "C-b w"
+action = "ウィンドウ一覧"
+action_en = "List windows"
+category = "window"
+difficulty = 1
+tags = ["window", "list"]
+
+[[shortcuts]]
+keys = "C-b l"
+action = "最後のウィンドウへ"
+action_en = "Switch to last window"
+category = "window"
+difficulty = 2
+tags = ["window", "last", "switch"]
+
+[[shortcuts]]
+keys = "C-b f"
+action = "ウィンドウ検索"
+action_en = "Find window"
+category = "window"
+difficulty = 2
+tags = ["window", "find", "search"]
+
+[[shortcuts]]
+keys = "C-b ."
+action = "ウィンドウ番号変更"
+action_en = "Move window to another index"
+category = "window"
+difficulty = 3
+tags = ["window", "move", "index"]
+
+# --- Pane ---
+
+[[shortcuts]]
+keys = "C-b %"
+action = "左右分割"
+action_en = "Split pane horizontally"
+category = "pane"
+difficulty = 1
+tags = ["pane", "split", "horizontal"]
+
+[[shortcuts]]
+keys = 'C-b "'
+action = "上下分割"
+action_en = "Split pane vertically"
+category = "pane"
+difficulty = 1
+tags = ["pane", "split", "vertical"]
+
+[[shortcuts]]
+keys = "C-b Arrow"
+action = "ペイン移動"
+action_en = "Move to pane in direction"
+category = "pane"
+difficulty = 1
+tags = ["pane", "navigate", "move"]
+
+[[shortcuts]]
+keys = "C-b o"
+action = "次のペインへ"
+action_en = "Cycle through panes"
+category = "pane"
+difficulty = 1
+tags = ["pane", "cycle", "next"]
+
+[[shortcuts]]
+keys = "C-b ;"
+action = "直前のペインへ"
+action_en = "Toggle to last pane"
+category = "pane"
+difficulty = 2
+tags = ["pane", "last", "toggle"]
+
+[[shortcuts]]
+keys = "C-b x"
+action = "ペイン削除"
+action_en = "Kill current pane"
+category = "pane"
+difficulty = 1
+tags = ["pane", "kill", "close"]
+
+[[shortcuts]]
+keys = "C-b z"
+action = "ペイン最大化切替"
+action_en = "Toggle pane zoom"
+category = "pane"
+difficulty = 1
+tags = ["pane", "zoom", "maximize"]
+
+[[shortcuts]]
+keys = "C-b !"
+action = "ペインをウィンドウ化"
+action_en = "Convert pane to window"
+category = "pane"
+difficulty = 2
+tags = ["pane", "window", "break"]
+
+[[shortcuts]]
+keys = "C-b q"
+action = "ペイン番号表示"
+action_en = "Show pane numbers"
+category = "pane"
+difficulty = 2
+tags = ["pane", "number", "display"]
+
+[[shortcuts]]
+keys = "C-b {"
+action = "ペインを前に移動"
+action_en = "Move pane left"
+category = "pane"
+difficulty = 2
+tags = ["pane", "swap", "left"]
+
+[[shortcuts]]
+keys = "C-b }"
+action = "ペインを後に移動"
+action_en = "Move pane right"
+category = "pane"
+difficulty = 2
+tags = ["pane", "swap", "right"]
+
+[[shortcuts]]
+keys = "C-b C-Arrow"
+action = "ペインサイズ変更"
+action_en = "Resize pane"
+category = "pane"
+difficulty = 2
+tags = ["pane", "resize"]
+
+[[shortcuts]]
+keys = "C-b Space"
+action = "レイアウト切替"
+action_en = "Toggle between pane layouts"
+category = "pane"
+difficulty = 2
+tags = ["pane", "layout", "toggle"]
+
+# --- Copy Mode ---
+
+[[shortcuts]]
+keys = "C-b ["
+action = "コピーモード開始"
+action_en = "Enter copy mode"
+category = "copy_mode"
+difficulty = 1
+tags = ["copy", "mode", "scroll"]
+
+[[shortcuts]]
+keys = "q"
+action = "コピーモード終了"
+action_en = "Exit copy mode"
+category = "copy_mode"
+context = "copy_mode"
+difficulty = 1
+tags = ["copy", "mode", "exit"]
+
+[[shortcuts]]
+keys = "Space"
+action = "選択開始"
+action_en = "Start selection"
+category = "copy_mode"
+context = "copy_mode"
+difficulty = 1
+tags = ["copy", "select"]
+
+[[shortcuts]]
+keys = "Enter"
+action = "選択コピー"
+action_en = "Copy selection"
+category = "copy_mode"
+context = "copy_mode"
+difficulty = 1
+tags = ["copy", "yank"]
+
+[[shortcuts]]
+keys = "C-b ]"
+action = "ペースト"
+action_en = "Paste buffer"
+category = "copy_mode"
+difficulty = 1
+tags = ["paste", "buffer"]
+
+[[shortcuts]]
+keys = "/"
+action = "前方検索"
+action_en = "Search forward"
+category = "copy_mode"
+context = "copy_mode"
+difficulty = 2
+tags = ["search", "forward"]
+
+[[shortcuts]]
+keys = "?"
+action = "後方検索"
+action_en = "Search backward"
+category = "copy_mode"
+context = "copy_mode"
+difficulty = 2
+tags = ["search", "backward"]
+
+# --- Misc ---
+
+[[shortcuts]]
+keys = "C-b :"
+action = "コマンドプロンプト"
+action_en = "Enter command prompt"
+category = "misc"
+difficulty = 2
+tags = ["command", "prompt"]
+
+[[shortcuts]]
+keys = "C-b ?"
+action = "キーバインド一覧"
+action_en = "List key bindings"
+category = "misc"
+difficulty = 1
+tags = ["help", "keys", "bindings"]
+
+[[shortcuts]]
+keys = "C-b t"
+action = "時計表示"
+action_en = "Show clock"
+category = "misc"
+difficulty = 3
+tags = ["clock", "time"]
+
+[[shortcuts]]
+keys = "C-b r"
+action = "ペイン強制再描画"
+action_en = "Force redraw pane"
+category = "misc"
+difficulty = 3
+tags = ["redraw", "refresh"]

@@ -1,0 +1,850 @@
+[tool]
+id = "neovim"
+name = "Neovim"
+
+# ==========================
+# Categories
+# ==========================
+
+[[categories]]
+id = "mode"
+name = "モード切替"
+name_en = "Mode Switching"
+
+[[categories]]
+id = "navigation"
+name = "移動"
+name_en = "Navigation"
+
+[[categories]]
+id = "editing"
+name = "編集"
+name_en = "Editing"
+
+[[categories]]
+id = "search"
+name = "検索/置換"
+name_en = "Search & Replace"
+
+[[categories]]
+id = "window"
+name = "ウィンドウ操作"
+name_en = "Window Management"
+
+[[categories]]
+id = "buffer"
+name = "バッファ操作"
+name_en = "Buffer Management"
+
+[[categories]]
+id = "visual"
+name = "ビジュアルモード"
+name_en = "Visual Mode"
+
+[[categories]]
+id = "command"
+name = "コマンドモード"
+name_en = "Command Mode"
+
+# ==========================
+# Shortcuts
+# ==========================
+
+# --- Mode Switching ---
+
+[[shortcuts]]
+keys = "i"
+action = "挿入モード(前)"
+action_en = "Enter insert mode before cursor"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["insert", "mode"]
+
+[[shortcuts]]
+keys = "a"
+action = "挿入モード(後)"
+action_en = "Enter insert mode after cursor"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["insert", "append"]
+
+[[shortcuts]]
+keys = "I"
+action = "行頭で挿入"
+action_en = "Insert at beginning of line"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["insert", "line", "beginning"]
+
+[[shortcuts]]
+keys = "A"
+action = "行末で挿入"
+action_en = "Insert at end of line"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["insert", "line", "end"]
+
+[[shortcuts]]
+keys = "o"
+action = "下に行挿入"
+action_en = "Open new line below"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["insert", "line", "below"]
+
+[[shortcuts]]
+keys = "O"
+action = "上に行挿入"
+action_en = "Open new line above"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["insert", "line", "above"]
+
+[[shortcuts]]
+keys = "Esc"
+action = "ノーマルモードへ"
+action_en = "Return to normal mode"
+category = "mode"
+context = "insert_mode"
+difficulty = 1
+tags = ["normal", "escape"]
+
+[[shortcuts]]
+keys = "v"
+action = "ビジュアルモード"
+action_en = "Enter visual mode"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["visual", "mode"]
+
+[[shortcuts]]
+keys = "V"
+action = "行ビジュアルモード"
+action_en = "Enter visual line mode"
+category = "mode"
+context = "normal_mode"
+difficulty = 1
+tags = ["visual", "line"]
+
+[[shortcuts]]
+keys = "C-v"
+action = "矩形ビジュアルモード"
+action_en = "Enter visual block mode"
+category = "mode"
+context = "normal_mode"
+difficulty = 2
+tags = ["visual", "block"]
+
+[[shortcuts]]
+keys = "R"
+action = "置換モード"
+action_en = "Enter replace mode"
+category = "mode"
+context = "normal_mode"
+difficulty = 2
+tags = ["replace", "mode"]
+
+# --- Navigation ---
+
+[[shortcuts]]
+keys = "h/j/k/l"
+action = "左/下/上/右移動"
+action_en = "Move left/down/up/right"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["move", "cursor", "basic"]
+
+[[shortcuts]]
+keys = "w"
+action = "次の単語先頭へ"
+action_en = "Move to next word start"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["word", "forward"]
+
+[[shortcuts]]
+keys = "b"
+action = "前の単語先頭へ"
+action_en = "Move to previous word start"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["word", "backward"]
+
+[[shortcuts]]
+keys = "e"
+action = "単語末尾へ"
+action_en = "Move to end of word"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["word", "end"]
+
+[[shortcuts]]
+keys = "0"
+action = "行頭へ"
+action_en = "Move to beginning of line"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["line", "beginning"]
+
+[[shortcuts]]
+keys = "$"
+action = "行末へ"
+action_en = "Move to end of line"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["line", "end"]
+
+[[shortcuts]]
+keys = "^"
+action = "非空白行頭へ"
+action_en = "Move to first non-blank character"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["line", "first-char"]
+
+[[shortcuts]]
+keys = "gg"
+action = "ファイル先頭へ"
+action_en = "Go to first line"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["file", "top"]
+
+[[shortcuts]]
+keys = "G"
+action = "ファイル末尾へ"
+action_en = "Go to last line"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["file", "bottom"]
+
+[[shortcuts]]
+keys = "{number}G"
+action = "指定行へジャンプ"
+action_en = "Go to line number"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["line", "jump", "goto"]
+
+[[shortcuts]]
+keys = "C-u"
+action = "半ページ上"
+action_en = "Scroll half page up"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["scroll", "up"]
+
+[[shortcuts]]
+keys = "C-d"
+action = "半ページ下"
+action_en = "Scroll half page down"
+category = "navigation"
+context = "normal_mode"
+difficulty = 1
+tags = ["scroll", "down"]
+
+[[shortcuts]]
+keys = "C-f"
+action = "1ページ下"
+action_en = "Scroll full page down"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["scroll", "page", "down"]
+
+[[shortcuts]]
+keys = "C-b"
+action = "1ページ上"
+action_en = "Scroll full page up"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["scroll", "page", "up"]
+
+[[shortcuts]]
+keys = "%"
+action = "対応括弧へ"
+action_en = "Jump to matching bracket"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["bracket", "match"]
+
+[[shortcuts]]
+keys = "f{char}"
+action = "文字へ前方移動"
+action_en = "Find character forward"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["find", "char", "forward"]
+
+[[shortcuts]]
+keys = "F{char}"
+action = "文字へ後方移動"
+action_en = "Find character backward"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["find", "char", "backward"]
+
+[[shortcuts]]
+keys = "zz"
+action = "現在行を画面中央"
+action_en = "Center current line on screen"
+category = "navigation"
+context = "normal_mode"
+difficulty = 2
+tags = ["scroll", "center"]
+
+# --- Editing ---
+
+[[shortcuts]]
+keys = "x"
+action = "1文字削除"
+action_en = "Delete character under cursor"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["delete", "char"]
+
+[[shortcuts]]
+keys = "dd"
+action = "行削除"
+action_en = "Delete current line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["delete", "line"]
+
+[[shortcuts]]
+keys = "dw"
+action = "単語削除"
+action_en = "Delete word"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["delete", "word"]
+
+[[shortcuts]]
+keys = "D"
+action = "行末まで削除"
+action_en = "Delete to end of line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["delete", "end"]
+
+[[shortcuts]]
+keys = "cc"
+action = "行変更"
+action_en = "Change entire line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["change", "line"]
+
+[[shortcuts]]
+keys = "cw"
+action = "単語変更"
+action_en = "Change word"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["change", "word"]
+
+[[shortcuts]]
+keys = "C"
+action = "行末まで変更"
+action_en = "Change to end of line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["change", "end"]
+
+[[shortcuts]]
+keys = "yy"
+action = "行コピー"
+action_en = "Yank (copy) current line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["yank", "copy", "line"]
+
+[[shortcuts]]
+keys = "yw"
+action = "単語コピー"
+action_en = "Yank word"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["yank", "copy", "word"]
+
+[[shortcuts]]
+keys = "p"
+action = "後にペースト"
+action_en = "Paste after cursor"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["paste", "after"]
+
+[[shortcuts]]
+keys = "P"
+action = "前にペースト"
+action_en = "Paste before cursor"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["paste", "before"]
+
+[[shortcuts]]
+keys = "u"
+action = "元に戻す"
+action_en = "Undo"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["undo"]
+
+[[shortcuts]]
+keys = "C-r"
+action = "やり直し"
+action_en = "Redo"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["redo"]
+
+[[shortcuts]]
+keys = "."
+action = "操作を繰り返す"
+action_en = "Repeat last command"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["repeat", "dot"]
+
+[[shortcuts]]
+keys = "r{char}"
+action = "1文字置換"
+action_en = "Replace single character"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["replace", "char"]
+
+[[shortcuts]]
+keys = "J"
+action = "行を結合"
+action_en = "Join lines"
+category = "editing"
+context = "normal_mode"
+difficulty = 2
+tags = ["join", "line"]
+
+[[shortcuts]]
+keys = ">>"
+action = "インデント追加"
+action_en = "Indent line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["indent", "right"]
+
+[[shortcuts]]
+keys = "<<"
+action = "インデント削除"
+action_en = "Unindent line"
+category = "editing"
+context = "normal_mode"
+difficulty = 1
+tags = ["indent", "left"]
+
+[[shortcuts]]
+keys = "~"
+action = "大文字小文字切替"
+action_en = "Toggle case"
+category = "editing"
+context = "normal_mode"
+difficulty = 2
+tags = ["case", "toggle"]
+
+[[shortcuts]]
+keys = "ciw"
+action = "単語内を変更"
+action_en = "Change inner word"
+category = "editing"
+context = "normal_mode"
+difficulty = 2
+tags = ["change", "inner", "word"]
+
+[[shortcuts]]
+keys = "di("
+action = "括弧内を削除"
+action_en = "Delete inside parentheses"
+category = "editing"
+context = "normal_mode"
+difficulty = 2
+tags = ["delete", "inner", "paren"]
+
+[[shortcuts]]
+keys = 'ci"'
+action = "引用符内を変更"
+action_en = "Change inside quotes"
+category = "editing"
+context = "normal_mode"
+difficulty = 2
+tags = ["change", "inner", "quotes"]
+
+# --- Search & Replace ---
+
+[[shortcuts]]
+keys = "/{pattern}"
+action = "前方検索"
+action_en = "Search forward"
+category = "search"
+context = "normal_mode"
+difficulty = 1
+tags = ["search", "forward"]
+
+[[shortcuts]]
+keys = "?{pattern}"
+action = "後方検索"
+action_en = "Search backward"
+category = "search"
+context = "normal_mode"
+difficulty = 1
+tags = ["search", "backward"]
+
+[[shortcuts]]
+keys = "n"
+action = "次の検索結果"
+action_en = "Next search result"
+category = "search"
+context = "normal_mode"
+difficulty = 1
+tags = ["search", "next"]
+
+[[shortcuts]]
+keys = "N"
+action = "前の検索結果"
+action_en = "Previous search result"
+category = "search"
+context = "normal_mode"
+difficulty = 1
+tags = ["search", "previous"]
+
+[[shortcuts]]
+keys = "*"
+action = "カーソル語を前方検索"
+action_en = "Search word under cursor forward"
+category = "search"
+context = "normal_mode"
+difficulty = 2
+tags = ["search", "word", "forward"]
+
+[[shortcuts]]
+keys = "#"
+action = "カーソル語を後方検索"
+action_en = "Search word under cursor backward"
+category = "search"
+context = "normal_mode"
+difficulty = 2
+tags = ["search", "word", "backward"]
+
+[[shortcuts]]
+keys = ":%s/old/new/g"
+action = "全体置換"
+action_en = "Replace all in file"
+category = "search"
+context = "command_mode"
+difficulty = 2
+tags = ["replace", "substitute", "global"]
+
+[[shortcuts]]
+keys = ":%s/old/new/gc"
+action = "確認付き全体置換"
+action_en = "Replace all with confirmation"
+category = "search"
+context = "command_mode"
+difficulty = 2
+tags = ["replace", "substitute", "confirm"]
+
+# --- Window ---
+
+[[shortcuts]]
+keys = "C-w s"
+action = "水平分割"
+action_en = "Split window horizontally"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["split", "horizontal"]
+
+[[shortcuts]]
+keys = "C-w v"
+action = "垂直分割"
+action_en = "Split window vertically"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["split", "vertical"]
+
+[[shortcuts]]
+keys = "C-w h/j/k/l"
+action = "ウィンドウ移動"
+action_en = "Navigate to window"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["window", "navigate"]
+
+[[shortcuts]]
+keys = "C-w w"
+action = "次のウィンドウへ"
+action_en = "Cycle through windows"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["window", "cycle"]
+
+[[shortcuts]]
+keys = "C-w q"
+action = "ウィンドウを閉じる"
+action_en = "Close window"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["window", "close"]
+
+[[shortcuts]]
+keys = "C-w ="
+action = "ウィンドウ均等化"
+action_en = "Equalize window sizes"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["window", "equalize"]
+
+[[shortcuts]]
+keys = "C-w o"
+action = "他のウィンドウ閉じる"
+action_en = "Close all other windows"
+category = "window"
+context = "normal_mode"
+difficulty = 2
+tags = ["window", "only"]
+
+# --- Buffer ---
+
+[[shortcuts]]
+keys = ":e {file}"
+action = "ファイルを開く"
+action_en = "Open file"
+category = "buffer"
+context = "command_mode"
+difficulty = 1
+tags = ["file", "open", "edit"]
+
+[[shortcuts]]
+keys = ":w"
+action = "保存"
+action_en = "Save file"
+category = "buffer"
+context = "command_mode"
+difficulty = 1
+tags = ["save", "write"]
+
+[[shortcuts]]
+keys = ":q"
+action = "終了"
+action_en = "Quit"
+category = "buffer"
+context = "command_mode"
+difficulty = 1
+tags = ["quit", "exit"]
+
+[[shortcuts]]
+keys = ":wq"
+action = "保存して終了"
+action_en = "Save and quit"
+category = "buffer"
+context = "command_mode"
+difficulty = 1
+tags = ["save", "quit"]
+
+[[shortcuts]]
+keys = ":q!"
+action = "強制終了"
+action_en = "Quit without saving"
+category = "buffer"
+context = "command_mode"
+difficulty = 1
+tags = ["quit", "force"]
+
+[[shortcuts]]
+keys = ":bn"
+action = "次のバッファ"
+action_en = "Next buffer"
+category = "buffer"
+context = "command_mode"
+difficulty = 2
+tags = ["buffer", "next"]
+
+[[shortcuts]]
+keys = ":bp"
+action = "前のバッファ"
+action_en = "Previous buffer"
+category = "buffer"
+context = "command_mode"
+difficulty = 2
+tags = ["buffer", "previous"]
+
+[[shortcuts]]
+keys = ":bd"
+action = "バッファ削除"
+action_en = "Delete buffer"
+category = "buffer"
+context = "command_mode"
+difficulty = 2
+tags = ["buffer", "delete", "close"]
+
+[[shortcuts]]
+keys = ":ls"
+action = "バッファ一覧"
+action_en = "List buffers"
+category = "buffer"
+context = "command_mode"
+difficulty = 2
+tags = ["buffer", "list"]
+
+# --- Visual Mode ---
+
+[[shortcuts]]
+keys = ">"
+action = "インデント追加"
+action_en = "Indent selection"
+category = "visual"
+context = "visual_mode"
+difficulty = 1
+tags = ["indent", "right"]
+
+[[shortcuts]]
+keys = "<"
+action = "インデント削除"
+action_en = "Unindent selection"
+category = "visual"
+context = "visual_mode"
+difficulty = 1
+tags = ["indent", "left"]
+
+[[shortcuts]]
+keys = "d"
+action = "選択範囲を削除"
+action_en = "Delete selection"
+category = "visual"
+context = "visual_mode"
+difficulty = 1
+tags = ["delete", "selection"]
+
+[[shortcuts]]
+keys = "y"
+action = "選択範囲をコピー"
+action_en = "Yank selection"
+category = "visual"
+context = "visual_mode"
+difficulty = 1
+tags = ["yank", "copy", "selection"]
+
+[[shortcuts]]
+keys = "c"
+action = "選択範囲を変更"
+action_en = "Change selection"
+category = "visual"
+context = "visual_mode"
+difficulty = 1
+tags = ["change", "selection"]
+
+[[shortcuts]]
+keys = "U"
+action = "大文字に変換"
+action_en = "Convert to uppercase"
+category = "visual"
+context = "visual_mode"
+difficulty = 2
+tags = ["uppercase", "case"]
+
+[[shortcuts]]
+keys = "u"
+action = "小文字に変換"
+action_en = "Convert to lowercase"
+category = "visual"
+context = "visual_mode"
+difficulty = 2
+tags = ["lowercase", "case"]
+
+# --- Command Mode ---
+
+[[shortcuts]]
+keys = ":set number"
+action = "行番号表示"
+action_en = "Show line numbers"
+category = "command"
+context = "command_mode"
+difficulty = 1
+tags = ["line", "number", "display"]
+
+[[shortcuts]]
+keys = ":noh"
+action = "検索ハイライト消去"
+action_en = "Clear search highlights"
+category = "command"
+context = "command_mode"
+difficulty = 1
+tags = ["highlight", "clear", "search"]
+
+[[shortcuts]]
+keys = ":!{cmd}"
+action = "外部コマンド実行"
+action_en = "Execute external command"
+category = "command"
+context = "command_mode"
+difficulty = 2
+tags = ["external", "command", "shell"]
+
+[[shortcuts]]
+keys = ":r {file}"
+action = "ファイル内容挿入"
+action_en = "Read file into buffer"
+category = "command"
+context = "command_mode"
+difficulty = 2
+tags = ["read", "insert", "file"]
+
+[[shortcuts]]
+keys = ":sort"
+action = "行をソート"
+action_en = "Sort lines"
+category = "command"
+context = "command_mode"
+difficulty = 2
+tags = ["sort", "lines"]

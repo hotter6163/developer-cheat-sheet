@@ -1,0 +1,580 @@
+[tool]
+id = "lazyvim"
+name = "LazyVim"
+
+# ==========================
+# Categories
+# ==========================
+
+[[categories]]
+id = "leader"
+name = "Leader キー操作"
+name_en = "Leader Key"
+
+[[categories]]
+id = "lsp"
+name = "LSP操作"
+name_en = "LSP"
+
+[[categories]]
+id = "telescope"
+name = "Telescope (検索)"
+name_en = "Telescope (Search)"
+
+[[categories]]
+id = "file_tree"
+name = "ファイルツリー"
+name_en = "File Tree (neo-tree)"
+
+[[categories]]
+id = "terminal"
+name = "ターミナル"
+name_en = "Terminal"
+
+[[categories]]
+id = "git"
+name = "Git操作"
+name_en = "Git"
+
+[[categories]]
+id = "diagnostics"
+name = "診断"
+name_en = "Diagnostics"
+
+[[categories]]
+id = "buffer"
+name = "バッファ操作"
+name_en = "Buffer Management"
+
+# ==========================
+# Shortcuts (Leader = Space)
+# ==========================
+
+# --- Leader Key ---
+
+[[shortcuts]]
+keys = "Space"
+action = "Leaderキー"
+action_en = "Leader key"
+category = "leader"
+context = "normal_mode"
+difficulty = 1
+tags = ["leader", "space"]
+
+[[shortcuts]]
+keys = "<leader>l"
+action = "Lazy管理画面"
+action_en = "Open Lazy plugin manager"
+category = "leader"
+context = "normal_mode"
+difficulty = 2
+tags = ["lazy", "plugins"]
+
+[[shortcuts]]
+keys = "<leader>qq"
+action = "全て終了"
+action_en = "Quit all"
+category = "leader"
+context = "normal_mode"
+difficulty = 1
+tags = ["quit", "all"]
+
+[[shortcuts]]
+keys = "<leader>K"
+action = "Keywordprg実行"
+action_en = "Run keywordprg"
+category = "leader"
+context = "normal_mode"
+difficulty = 3
+tags = ["keyword", "help"]
+
+[[shortcuts]]
+keys = "<leader>ur"
+action = "再描画/通知消去"
+action_en = "Redraw / dismiss notifications"
+category = "leader"
+context = "normal_mode"
+difficulty = 2
+tags = ["redraw", "notifications"]
+
+[[shortcuts]]
+keys = "<leader>fn"
+action = "新規ファイル"
+action_en = "New file"
+category = "leader"
+context = "normal_mode"
+difficulty = 1
+tags = ["new", "file"]
+
+[[shortcuts]]
+keys = "<leader>xl"
+action = "ロケーションリスト"
+action_en = "Location list"
+category = "leader"
+context = "normal_mode"
+difficulty = 2
+tags = ["location", "list"]
+
+[[shortcuts]]
+keys = "<leader>xq"
+action = "Quickfixリスト"
+action_en = "Quickfix list"
+category = "leader"
+context = "normal_mode"
+difficulty = 2
+tags = ["quickfix", "list"]
+
+# --- LSP ---
+
+[[shortcuts]]
+keys = "gd"
+action = "定義へジャンプ"
+action_en = "Go to definition"
+category = "lsp"
+context = "normal_mode"
+difficulty = 1
+tags = ["definition", "goto"]
+
+[[shortcuts]]
+keys = "gr"
+action = "参照一覧"
+action_en = "Show references"
+category = "lsp"
+context = "normal_mode"
+difficulty = 1
+tags = ["references", "find"]
+
+[[shortcuts]]
+keys = "gD"
+action = "宣言へジャンプ"
+action_en = "Go to declaration"
+category = "lsp"
+context = "normal_mode"
+difficulty = 2
+tags = ["declaration", "goto"]
+
+[[shortcuts]]
+keys = "gI"
+action = "実装へジャンプ"
+action_en = "Go to implementation"
+category = "lsp"
+context = "normal_mode"
+difficulty = 2
+tags = ["implementation", "goto"]
+
+[[shortcuts]]
+keys = "gy"
+action = "型定義へジャンプ"
+action_en = "Go to type definition"
+category = "lsp"
+context = "normal_mode"
+difficulty = 2
+tags = ["type", "definition"]
+
+[[shortcuts]]
+keys = "K"
+action = "ホバー情報表示"
+action_en = "Show hover information"
+category = "lsp"
+context = "normal_mode"
+difficulty = 1
+tags = ["hover", "info"]
+
+[[shortcuts]]
+keys = "gK"
+action = "シグネチャヘルプ"
+action_en = "Show signature help"
+category = "lsp"
+context = "normal_mode"
+difficulty = 2
+tags = ["signature", "help"]
+
+[[shortcuts]]
+keys = "<leader>ca"
+action = "コードアクション"
+action_en = "Code action"
+category = "lsp"
+context = "normal_mode"
+difficulty = 1
+tags = ["code", "action"]
+
+[[shortcuts]]
+keys = "<leader>cr"
+action = "リネーム"
+action_en = "Rename symbol"
+category = "lsp"
+context = "normal_mode"
+difficulty = 1
+tags = ["rename", "symbol"]
+
+[[shortcuts]]
+keys = "<leader>cf"
+action = "フォーマット"
+action_en = "Format document"
+category = "lsp"
+context = "normal_mode"
+difficulty = 1
+tags = ["format", "code"]
+
+[[shortcuts]]
+keys = "<leader>cl"
+action = "LSP情報表示"
+action_en = "LSP info"
+category = "lsp"
+context = "normal_mode"
+difficulty = 2
+tags = ["lsp", "info"]
+
+# --- Telescope ---
+
+[[shortcuts]]
+keys = "<leader>ff"
+action = "ファイル検索"
+action_en = "Find files"
+category = "telescope"
+context = "normal_mode"
+difficulty = 1
+tags = ["find", "files"]
+
+[[shortcuts]]
+keys = "<leader>fg"
+action = "全文検索"
+action_en = "Live grep"
+category = "telescope"
+context = "normal_mode"
+difficulty = 1
+tags = ["grep", "search", "text"]
+
+[[shortcuts]]
+keys = "<leader>fb"
+action = "バッファ検索"
+action_en = "Find buffers"
+category = "telescope"
+context = "normal_mode"
+difficulty = 1
+tags = ["buffer", "find"]
+
+[[shortcuts]]
+keys = "<leader>fr"
+action = "最近のファイル"
+action_en = "Recent files"
+category = "telescope"
+context = "normal_mode"
+difficulty = 1
+tags = ["recent", "files"]
+
+[[shortcuts]]
+keys = "<leader>fs"
+action = "Grep文字列検索"
+action_en = "Grep string"
+category = "telescope"
+context = "normal_mode"
+difficulty = 2
+tags = ["grep", "string"]
+
+[[shortcuts]]
+keys = "<leader>fR"
+action = "最近(cwd)のファイル"
+action_en = "Recent files (cwd)"
+category = "telescope"
+context = "normal_mode"
+difficulty = 2
+tags = ["recent", "files", "cwd"]
+
+[[shortcuts]]
+keys = "<leader>gc"
+action = "コミット検索"
+action_en = "Search git commits"
+category = "telescope"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "commits", "search"]
+
+[[shortcuts]]
+keys = "<leader>gs"
+action = "Gitステータス"
+action_en = "Git status"
+category = "telescope"
+context = "normal_mode"
+difficulty = 1
+tags = ["git", "status"]
+
+[[shortcuts]]
+keys = "<leader>s\""
+action = "レジスタ検索"
+action_en = "Search registers"
+category = "telescope"
+context = "normal_mode"
+difficulty = 2
+tags = ["registers", "search"]
+
+[[shortcuts]]
+keys = "<leader>sa"
+action = "自動コマンド検索"
+action_en = "Search autocommands"
+category = "telescope"
+context = "normal_mode"
+difficulty = 3
+tags = ["autocommands", "search"]
+
+[[shortcuts]]
+keys = "<leader>sk"
+action = "キーマップ検索"
+action_en = "Search keymaps"
+category = "telescope"
+context = "normal_mode"
+difficulty = 2
+tags = ["keymaps", "search"]
+
+[[shortcuts]]
+keys = "<leader>sh"
+action = "ヘルプタグ検索"
+action_en = "Search help tags"
+category = "telescope"
+context = "normal_mode"
+difficulty = 2
+tags = ["help", "search"]
+
+# --- File Tree (neo-tree) ---
+
+[[shortcuts]]
+keys = "<leader>e"
+action = "ファイルツリー切替"
+action_en = "Toggle file tree (root)"
+category = "file_tree"
+context = "normal_mode"
+difficulty = 1
+tags = ["tree", "toggle", "explorer"]
+
+[[shortcuts]]
+keys = "<leader>E"
+action = "ツリー切替(cwd)"
+action_en = "Toggle file tree (cwd)"
+category = "file_tree"
+context = "normal_mode"
+difficulty = 2
+tags = ["tree", "toggle", "cwd"]
+
+[[shortcuts]]
+keys = "<leader>fe"
+action = "エクスプローラ(root)"
+action_en = "Explorer (root dir)"
+category = "file_tree"
+context = "normal_mode"
+difficulty = 1
+tags = ["explorer", "root"]
+
+[[shortcuts]]
+keys = "<leader>fE"
+action = "エクスプローラ(cwd)"
+action_en = "Explorer (cwd)"
+category = "file_tree"
+context = "normal_mode"
+difficulty = 2
+tags = ["explorer", "cwd"]
+
+# --- Terminal ---
+
+[[shortcuts]]
+keys = "<leader>ft"
+action = "ターミナル(root)"
+action_en = "Open terminal (root dir)"
+category = "terminal"
+context = "normal_mode"
+difficulty = 1
+tags = ["terminal", "root"]
+
+[[shortcuts]]
+keys = "<leader>fT"
+action = "ターミナル(cwd)"
+action_en = "Open terminal (cwd)"
+category = "terminal"
+context = "normal_mode"
+difficulty = 2
+tags = ["terminal", "cwd"]
+
+[[shortcuts]]
+keys = "C-/"
+action = "ターミナル切替"
+action_en = "Toggle terminal"
+category = "terminal"
+context = "normal_mode"
+difficulty = 1
+tags = ["terminal", "toggle"]
+
+# --- Git ---
+
+[[shortcuts]]
+keys = "]h"
+action = "次のhunkへ"
+action_en = "Next git hunk"
+category = "git"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "hunk", "next"]
+
+[[shortcuts]]
+keys = "[h"
+action = "前のhunkへ"
+action_en = "Previous git hunk"
+category = "git"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "hunk", "previous"]
+
+[[shortcuts]]
+keys = "<leader>ghp"
+action = "hunkプレビュー"
+action_en = "Preview git hunk"
+category = "git"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "hunk", "preview"]
+
+[[shortcuts]]
+keys = "<leader>ghs"
+action = "hunkをステージ"
+action_en = "Stage git hunk"
+category = "git"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "hunk", "stage"]
+
+[[shortcuts]]
+keys = "<leader>ghr"
+action = "hunkをリセット"
+action_en = "Reset git hunk"
+category = "git"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "hunk", "reset"]
+
+[[shortcuts]]
+keys = "<leader>gb"
+action = "Git Blame表示"
+action_en = "Show git blame line"
+category = "git"
+context = "normal_mode"
+difficulty = 2
+tags = ["git", "blame"]
+
+[[shortcuts]]
+keys = "<leader>gg"
+action = "Lazygit起動"
+action_en = "Open Lazygit"
+category = "git"
+context = "normal_mode"
+difficulty = 1
+tags = ["lazygit", "open"]
+
+# --- Diagnostics ---
+
+[[shortcuts]]
+keys = "<leader>cd"
+action = "行の診断情報"
+action_en = "Line diagnostics"
+category = "diagnostics"
+context = "normal_mode"
+difficulty = 1
+tags = ["diagnostics", "line"]
+
+[[shortcuts]]
+keys = "]d"
+action = "次の診断"
+action_en = "Next diagnostic"
+category = "diagnostics"
+context = "normal_mode"
+difficulty = 1
+tags = ["diagnostics", "next"]
+
+[[shortcuts]]
+keys = "[d"
+action = "前の診断"
+action_en = "Previous diagnostic"
+category = "diagnostics"
+context = "normal_mode"
+difficulty = 1
+tags = ["diagnostics", "previous"]
+
+[[shortcuts]]
+keys = "<leader>xx"
+action = "Trouble切替"
+action_en = "Toggle Trouble"
+category = "diagnostics"
+context = "normal_mode"
+difficulty = 2
+tags = ["trouble", "toggle"]
+
+[[shortcuts]]
+keys = "<leader>xX"
+action = "バッファ診断一覧"
+action_en = "Buffer diagnostics (Trouble)"
+category = "diagnostics"
+context = "normal_mode"
+difficulty = 2
+tags = ["trouble", "buffer", "diagnostics"]
+
+# --- Buffer ---
+
+[[shortcuts]]
+keys = "<leader>bb"
+action = "直前のバッファへ"
+action_en = "Switch to other buffer"
+category = "buffer"
+context = "normal_mode"
+difficulty = 1
+tags = ["buffer", "switch", "alternate"]
+
+[[shortcuts]]
+keys = "<leader>bd"
+action = "バッファ削除"
+action_en = "Delete buffer"
+category = "buffer"
+context = "normal_mode"
+difficulty = 1
+tags = ["buffer", "delete"]
+
+[[shortcuts]]
+keys = "<leader>bD"
+action = "バッファ強制削除"
+action_en = "Delete buffer (force)"
+category = "buffer"
+context = "normal_mode"
+difficulty = 2
+tags = ["buffer", "delete", "force"]
+
+[[shortcuts]]
+keys = "H"
+action = "前のバッファ"
+action_en = "Previous buffer"
+category = "buffer"
+context = "normal_mode"
+difficulty = 1
+tags = ["buffer", "previous"]
+
+[[shortcuts]]
+keys = "L"
+action = "次のバッファ"
+action_en = "Next buffer"
+category = "buffer"
+context = "normal_mode"
+difficulty = 1
+tags = ["buffer", "next"]
+
+[[shortcuts]]
+keys = "<leader>bp"
+action = "バッファをピン"
+action_en = "Toggle pin buffer"
+category = "buffer"
+context = "normal_mode"
+difficulty = 2
+tags = ["buffer", "pin"]
+
+[[shortcuts]]
+keys = "<leader>bo"
+action = "他バッファを閉じる"
+action_en = "Delete other buffers"
+category = "buffer"
+context = "normal_mode"
+difficulty = 2
+tags = ["buffer", "close", "other"]
