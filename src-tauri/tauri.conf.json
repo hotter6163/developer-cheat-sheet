@@ -13,12 +13,12 @@
     "windows": [
       {
         "title": "DevShortcutCoach",
-        "width": 600,
-        "height": 500,
-        "decorations": false,
+        "fullscreen": false,
+        "maximizable": true,
+        "resizable": true,
+        "decorations": true,
         "transparent": false,
-        "alwaysOnTop": true,
-        "center": true
+        "alwaysOnTop": false
       }
     ],
     "security": {
