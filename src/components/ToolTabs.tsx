@@ -15,16 +15,16 @@ export default function ToolTabs(props: Props) {
   };
 
   return (
-    <div class="flex px-2 py-1 gap-1 overflow-x-auto" style={{ background: "var(--bg-primary)", "border-bottom": "1px solid var(--border)" }}>
+    <div class="flex px-3 py-2 gap-1.5 overflow-x-auto" style={{ background: "var(--bg-primary)", "border-bottom": "1px solid var(--border)" }}>
       <For each={sortedTools()}>
         {(tool) => (
           <button
             onClick={() => props.onSelect(tool.id)}
-            class="px-3 py-1 text-xs rounded transition-colors whitespace-nowrap"
+            class={`px-3 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${props.selectedId !== tool.id ? "hover:bg-[#f1f3f5]" : ""}`}
             style={{
               background: props.selectedId === tool.id ? "var(--accent)" : "transparent",
               color: props.selectedId === tool.id ? "var(--bg-primary)" : "var(--text-muted)",
-              "font-weight": props.selectedId === tool.id ? "600" : "400",
+              "font-weight": props.selectedId === tool.id ? "500" : "400",
             }}
           >
             {tool.name}

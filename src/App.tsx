@@ -1,4 +1,5 @@
-import { onMount } from "solid-js";
+import { onMount, onCleanup } from "solid-js";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import SearchBar from "./components/SearchBar";
 import ContextBanner from "./components/ContextBanner";
 import ToolTabs from "./components/ToolTabs";
@@ -27,15 +28,21 @@ export default function App() {
     if (e.key === "Escape") {
       if (showSettings()) {
         setShowSettings(false);
+      } else {
+        getCurrentWindow().hide();
       }
     }
   };
+
+  // Register global keydown on window (not just the div)
+  const globalKeyDown = (e: KeyboardEvent) => handleKeyDown(e);
+  onMount(() => window.addEventListener("keydown", globalKeyDown));
+  onCleanup(() => window.removeEventListener("keydown", globalKeyDown));
 
   return (
     <div
       class="h-screen flex flex-col overflow-hidden relative"
       style={{ background: "var(--bg-primary)", color: "var(--text-primary)" }}
-      onKeyDown={handleKeyDown}
     >
       {/* Draggable titlebar area */}
       <div data-tauri-drag-region class="h-6 flex-shrink-0" style={{ background: "var(--bg-secondary)" }} />
@@ -64,7 +71,7 @@ export default function App() {
       />
 
       {/* Footer */}
-      <div class="px-4 py-1.5 text-xs flex-shrink-0 border-t" style={{ "border-color": "var(--border)", color: "var(--text-muted)", background: "var(--bg-secondary)" }}>
+      <div class="px-3 py-1.5 text-xs flex-shrink-0 border-t" style={{ "border-color": "var(--border)", color: "var(--text-muted)", background: "var(--bg-secondary)" }}>
         Search to filter | Esc to close | {shortcuts().length} shortcuts
       </div>
     </div>

@@ -27,9 +27,9 @@ export default function ContextBanner(props: Props) {
   };
 
   return (
-    <div class="px-4 py-1.5 text-xs flex items-center gap-2" style={{ color: "var(--text-muted)", background: "var(--bg-primary)", "border-bottom": "1px solid var(--border)" }}>
-      <span style={{ color: "var(--text-secondary)" }}>Context:</span>
-      <span style={{ color: "var(--accent)" }}>{toolLabel()}</span>
+    <div class="px-3 py-1 text-xs flex items-center gap-2" style={{ color: "var(--text-muted)", background: "var(--bg-primary)", "border-bottom": "1px solid #f1f3f5" }}>
+      <span style={{ color: "var(--text-muted)" }}>Context:</span>
+      <span style={{ color: "var(--text-muted)" }}>{toolLabel()}</span>
       {details() && <span>| {details()}</span>}
     </div>
   );

@@ -14,7 +14,7 @@ export default function ShortcutItem(props: Props) {
   const timesShown = () => props.shortcut.times_shown || 0;
 
   return (
-    <div class="flex items-center gap-3 px-4 py-1.5 hover:opacity-90 transition-opacity group" style={{ "border-bottom": "1px solid var(--border)" }}>
+    <div class="flex items-center gap-3 px-3 py-2 hover:bg-[#f8f9fa] transition-colors group" style={{ "border-bottom": "1px solid #f1f3f5" }}>
       <div class="flex items-center gap-1 min-w-[120px] flex-shrink-0">
         {keys().map(k => (
           <span class="keycap">{k}</span>
@@ -24,9 +24,10 @@ export default function ShortcutItem(props: Props) {
         {props.shortcut.action}
       </div>
       <div class="flex items-center gap-2 flex-shrink-0">
-        <span class="text-xs" style={{ color: "var(--star-filled)" }}>
-          {"\u2605".repeat(stars().filled)}
-          <span style={{ color: "var(--star-empty)" }}>{"\u2606".repeat(stars().empty)}</span>
+        <span class="text-xs">
+          {[1, 2, 3].map(i => (
+            <span style={{ color: i <= stars().filled ? "var(--star-filled)" : "var(--star-empty)" }}>{"\u2605"}</span>
+          ))}
         </span>
         {timesShown() > 0 && (
           <span class="text-xs tabular-nums" style={{ color: "var(--text-muted)" }}>

@@ -38,7 +38,7 @@ export default function ShortcutList(props: Props) {
         <For each={grouped()}>
           {(group) => (
             <div>
-              <div class="px-4 py-1.5 text-xs font-semibold sticky top-0 z-10" style={{ background: "var(--bg-secondary)", color: "var(--text-secondary)" }}>
+              <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wide sticky top-0 z-10" style={{ background: "#f1f3f5", color: "var(--text-secondary)", "border-bottom": "1px solid var(--border)" }}>
                 {group.category?.name || "\u305D\u306E\u4ED6"}
               </div>
               <For each={group.items}>

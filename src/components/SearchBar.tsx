@@ -20,7 +20,7 @@ export default function SearchBar(props: Props) {
   onCleanup(() => clearTimeout(timer));
 
   return (
-    <div class="flex items-center gap-2 px-4 py-3 border-b" style={{ "border-color": "var(--border)", background: "var(--bg-secondary)" }}>
+    <div class="flex items-center gap-2 px-3 py-2 border-b" style={{ "border-color": "var(--border)", background: "var(--bg-secondary)" }}>
       <svg class="w-4 h-4 flex-shrink-0" style={{ color: "var(--text-muted)" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
@@ -33,12 +33,12 @@ export default function SearchBar(props: Props) {
         style={{ color: "var(--text-primary)" }}
         autofocus
       />
-      <span class="text-xs px-2 py-0.5 rounded" style={{ background: "var(--accent)", color: "var(--bg-primary)", "font-weight": "600" }}>
+      <span class="text-xs px-2 py-0.5 rounded" style={{ background: "var(--accent)", color: "#ffffff", "font-weight": "600" }}>
         {props.detectedTool}
       </span>
       <button
         onClick={props.onSettingsClick}
-        class="p-1 rounded hover:opacity-80 transition-opacity"
+        class="p-1 rounded hover:bg-[#e9ecef] transition-colors"
         style={{ color: "var(--text-muted)" }}
         title="Settings"
       >
