@@ -24,12 +24,20 @@ export default function App() {
     }
   });
 
-  const handleKeyDown = (e: KeyboardEvent) => {
+  const handleKeyDown = async (e: KeyboardEvent) => {
     if (e.key === "Escape") {
       if (showSettings()) {
         setShowSettings(false);
       } else {
-        getCurrentWindow().hide();
+        try {
+          await getCurrentWindow().hide();
+        } catch {
+          try {
+            await getCurrentWindow().close();
+          } catch (err) {
+            console.error("Failed to close window:", err);
+          }
+        }
       }
     }
   };

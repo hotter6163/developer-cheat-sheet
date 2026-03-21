@@ -16,14 +16,23 @@ pub fn run() {
 
     if count == 0 {
         let possible_dirs = vec![
+            // dev mode: CWD is project root
             std::env::current_dir()
                 .unwrap_or_default()
                 .join("data")
                 .join("shortcuts"),
+            // dev mode: CWD is src-tauri/
+            std::env::current_dir()
+                .unwrap_or_default()
+                .join("..")
+                .join("data")
+                .join("shortcuts"),
+            // release: next to executable
             std::env::current_exe()
                 .ok()
                 .and_then(|p| p.parent().map(|p| p.join("data").join("shortcuts")))
                 .unwrap_or_default(),
+            // release: macOS bundle Resources
             std::env::current_exe()
                 .ok()
                 .and_then(|p| {

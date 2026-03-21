@@ -20,12 +20,11 @@ export default function ToolTabs(props: Props) {
         {(tool) => (
           <button
             onClick={() => props.onSelect(tool.id)}
-            class={`px-3 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${props.selectedId !== tool.id ? "hover:bg-[#f1f3f5]" : ""}`}
-            style={{
-              background: props.selectedId === tool.id ? "var(--accent)" : "transparent",
-              color: props.selectedId === tool.id ? "var(--bg-primary)" : "var(--text-muted)",
-              "font-weight": props.selectedId === tool.id ? "500" : "400",
-            }}
+            class={`px-3 py-1 text-xs rounded-full transition-colors whitespace-nowrap ${
+              props.selectedId === tool.id
+                ? "bg-[#4263eb] text-white font-medium"
+                : "bg-transparent text-[#868e96] font-normal hover:bg-[#f1f3f5]"
+            }`}
           >
             {tool.name}
           </button>
