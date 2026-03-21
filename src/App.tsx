@@ -11,7 +11,7 @@ import { useShortcuts } from "./stores/shortcuts";
 import { useSettings } from "./stores/settings";
 import { createVimKeyHandler } from "./lib/vim-keys";
 
-const DISPLAY_ORDER = ["ghostty", "tmux", "neovim", "lazyvim", "lazygit"];
+const DISPLAY_ORDER = ["ghostty", "tmux", "neovim", "lazyvim", "lazygit", "devshortcutcoach"];
 
 export default function App() {
   const { context, detectedToolId, loading: ctxLoading, fetchContext } = useContext();

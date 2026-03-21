@@ -14,10 +14,11 @@ const toolIcons: Record<string, string> = {
   neovim: "Editor",
   lazyvim: "IDE",
   lazygit: "Git",
+  devshortcutcoach: "This App",
 };
 
 export default function ToolSidebar(props: Props) {
-  const displayOrder = ["ghostty", "tmux", "neovim", "lazyvim", "lazygit"];
+  const displayOrder = ["ghostty", "tmux", "neovim", "lazyvim", "lazygit", "devshortcutcoach"];
   const sortedTools = () => {
     const toolMap = new Map(props.tools.map(t => [t.id, t]));
     return displayOrder.filter(id => toolMap.has(id)).map(id => toolMap.get(id)!);

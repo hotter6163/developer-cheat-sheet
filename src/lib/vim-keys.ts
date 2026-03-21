@@ -83,6 +83,7 @@ export function createVimKeyHandler(callback: VimCallback) {
       case "3": callback({ type: "toolSelect", index: 2 }); e.preventDefault(); break;
       case "4": callback({ type: "toolSelect", index: 3 }); e.preventDefault(); break;
       case "5": callback({ type: "toolSelect", index: 4 }); e.preventDefault(); break;
+      case "6": callback({ type: "toolSelect", index: 5 }); e.preventDefault(); break;
     }
   };
 

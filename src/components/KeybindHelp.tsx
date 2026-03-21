@@ -9,7 +9,7 @@ const bindings = [
   { section: "Navigation", keys: [
     { key: "j / k", action: "Scroll down / up" },
     { key: "h / l", action: "Previous / next tool" },
-    { key: "1-5", action: "Select tool directly" },
+    { key: "1-6", action: "Select tool directly" },
     { key: "]] / [[", action: "Next / previous category" },
   ]},
   { section: "Scroll", keys: [

@@ -1,0 +1,201 @@
+[tool]
+id = "devshortcutcoach"
+name = "DevShortcutCoach"
+
+[[categories]]
+id = "navigation"
+name = "ナビゲーション"
+name_en = "Navigation"
+
+[[categories]]
+id = "scroll"
+name = "スクロール"
+name_en = "Scroll"
+
+[[categories]]
+id = "tool_switch"
+name = "ツール切替"
+name_en = "Tool Switch"
+
+[[categories]]
+id = "search"
+name = "検索"
+name_en = "Search"
+
+[[categories]]
+id = "actions"
+name = "アクション"
+name_en = "Actions"
+
+[[categories]]
+id = "global"
+name = "グローバル"
+name_en = "Global"
+
+[[shortcuts]]
+keys = "j"
+action = "下にスクロール"
+action_en = "Scroll down"
+category = "scroll"
+difficulty = 1
+tags = ["scroll", "navigation"]
+
+[[shortcuts]]
+keys = "k"
+action = "上にスクロール"
+action_en = "Scroll up"
+category = "scroll"
+difficulty = 1
+tags = ["scroll", "navigation"]
+
+[[shortcuts]]
+keys = "C-d"
+action = "半ページ下スクロール"
+action_en = "Half page down"
+category = "scroll"
+difficulty = 1
+tags = ["scroll"]
+
+[[shortcuts]]
+keys = "C-u"
+action = "半ページ上スクロール"
+action_en = "Half page up"
+category = "scroll"
+difficulty = 1
+tags = ["scroll"]
+
+[[shortcuts]]
+keys = "gg"
+action = "先頭へ移動"
+action_en = "Go to top"
+category = "scroll"
+difficulty = 1
+tags = ["scroll", "jump"]
+
+[[shortcuts]]
+keys = "G"
+action = "末尾へ移動"
+action_en = "Go to bottom"
+category = "scroll"
+difficulty = 1
+tags = ["scroll", "jump"]
+
+[[shortcuts]]
+keys = "h"
+action = "前のツールへ切替"
+action_en = "Previous tool"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "navigation"]
+
+[[shortcuts]]
+keys = "l"
+action = "次のツールへ切替"
+action_en = "Next tool"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "navigation"]
+
+[[shortcuts]]
+keys = "1"
+action = "Ghostty を選択"
+action_en = "Select Ghostty"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "direct"]
+
+[[shortcuts]]
+keys = "2"
+action = "tmux を選択"
+action_en = "Select tmux"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "direct"]
+
+[[shortcuts]]
+keys = "3"
+action = "Neovim を選択"
+action_en = "Select Neovim"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "direct"]
+
+[[shortcuts]]
+keys = "4"
+action = "LazyVim を選択"
+action_en = "Select LazyVim"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "direct"]
+
+[[shortcuts]]
+keys = "5"
+action = "Lazygit を選択"
+action_en = "Select Lazygit"
+category = "tool_switch"
+difficulty = 1
+tags = ["tool", "direct"]
+
+[[shortcuts]]
+keys = "]]"
+action = "次のカテゴリへジャンプ"
+action_en = "Jump to next category"
+category = "navigation"
+difficulty = 2
+tags = ["category", "jump"]
+
+[[shortcuts]]
+keys = "[["
+action = "前のカテゴリへジャンプ"
+action_en = "Jump to previous category"
+category = "navigation"
+difficulty = 2
+tags = ["category", "jump"]
+
+[[shortcuts]]
+keys = "/"
+action = "検索バーにフォーカス"
+action_en = "Focus search bar"
+category = "search"
+difficulty = 1
+tags = ["search", "focus"]
+
+[[shortcuts]]
+keys = "Esc"
+action = "検索解除 / 閉じる"
+action_en = "Clear search / close"
+category = "search"
+difficulty = 1
+tags = ["search", "close"]
+
+[[shortcuts]]
+keys = ","
+action = "設定画面トグル"
+action_en = "Toggle settings"
+category = "actions"
+difficulty = 1
+tags = ["settings"]
+
+[[shortcuts]]
+keys = "q"
+action = "ウィンドウを閉じる"
+action_en = "Close window"
+category = "actions"
+difficulty = 1
+tags = ["close", "quit"]
+
+[[shortcuts]]
+keys = "?"
+action = "キーバインドヘルプ表示"
+action_en = "Show keybind help"
+category = "actions"
+difficulty = 1
+tags = ["help"]
+
+[[shortcuts]]
+keys = "Hyper+D"
+action = "アプリの表示/非表示トグル"
+action_en = "Toggle app visibility"
+category = "global"
+difficulty = 1
+tags = ["global", "hotkey", "toggle"]
