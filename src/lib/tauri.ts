@@ -24,11 +24,11 @@ export interface AppConfig {
 export const api = {
   getContext: () => invoke<TerminalContext>("get_context"),
   getTools: () => invoke<Tool[]>("get_tools"),
-  getCategories: (toolId: string) => invoke<Category[]>("get_categories", { tool_id: toolId }),
-  getShortcuts: (toolId: string) => invoke<Shortcut[]>("get_shortcuts", { tool_id: toolId }),
+  getCategories: (toolId: string) => invoke<Category[]>("get_categories", { toolId }),
+  getShortcuts: (toolId: string) => invoke<Shortcut[]>("get_shortcuts", { toolId }),
   searchShortcuts: (query: string, toolId?: string) =>
-    invoke<Shortcut[]>("search_shortcuts", { query, tool_id: toolId }),
-  recordShown: (shortcutId: number) => invoke<void>("record_shortcut_shown", { shortcut_id: shortcutId }),
+    invoke<Shortcut[]>("search_shortcuts", { query, toolId }),
+  recordShown: (shortcutId: number) => invoke<void>("record_shortcut_shown", { shortcutId }),
   getConfig: () => invoke<AppConfig>("get_config"),
   saveConfig: (config: AppConfig) => invoke<void>("save_config", { config }),
 };
