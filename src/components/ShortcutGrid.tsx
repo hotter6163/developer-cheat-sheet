@@ -63,7 +63,7 @@ export default function ShortcutGrid(props: Props) {
   });
 
   return (
-    <div class="flex-1 overflow-y-auto p-4" style={{ background: "var(--bg-primary)" }}>
+    <div class="flex-1 p-4" style={{ background: "var(--bg-primary)" }}>
       <Show when={props.loading}>
         <div class="flex items-center justify-center h-full" style={{ color: "var(--text-muted)" }}>
           Loading...
@@ -83,6 +83,7 @@ export default function ShortcutGrid(props: Props) {
             {(group) => (
               <div
                 id={`cat-${group.category?.id || "_uncategorized"}`}
+                data-category-id={group.category?.id || "_uncategorized"}
                 class="break-inside-avoid rounded-lg border overflow-hidden"
                 style={{ "border-color": "var(--border)" }}
               >

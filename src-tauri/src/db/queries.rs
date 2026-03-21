@@ -121,3 +121,17 @@ pub fn record_shown(conn: &Connection, shortcut_id: i64) -> rusqlite::Result<()>
     )?;
     Ok(())
 }
+
+pub fn record_shown_batch(conn: &Connection, shortcut_ids: &[i64]) -> rusqlite::Result<()> {
+    let tx = conn.unchecked_transaction()?;
+    for id in shortcut_ids {
+        tx.execute(
+            "INSERT INTO user_progress (shortcut_id, times_shown, last_shown, mastery)
+             VALUES (?1, 1, datetime('now'), 0.0)
+             ON CONFLICT(shortcut_id) DO UPDATE SET times_shown = times_shown + 1, last_shown = datetime('now')",
+            params![id],
+        )?;
+    }
+    tx.commit()?;
+    Ok(())
+}

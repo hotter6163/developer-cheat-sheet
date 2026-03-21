@@ -37,6 +37,11 @@ export function useShortcuts() {
       ]);
       setCategories(cats);
       setShortcuts(sc);
+      // Fire-and-forget: record that these shortcuts were shown
+      const ids = sc.map((s) => s.id);
+      if (ids.length > 0) {
+        api.recordShownBatch(ids).catch(() => {});
+      }
     } catch {
       setCategories([]);
       setShortcuts([]);

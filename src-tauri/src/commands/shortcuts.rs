@@ -34,3 +34,9 @@ pub fn record_shortcut_shown(db: State<DbState>, shortcut_id: i64) -> Result<(),
     let conn = db.0.lock().map_err(|e| e.to_string())?;
     queries::record_shown(&conn, shortcut_id).map_err(|e| e.to_string())
 }
+
+#[tauri::command]
+pub fn record_shortcuts_shown(db: State<DbState>, shortcut_ids: Vec<i64>) -> Result<(), String> {
+    let conn = db.0.lock().map_err(|e| e.to_string())?;
+    queries::record_shown_batch(&conn, &shortcut_ids).map_err(|e| e.to_string())
+}

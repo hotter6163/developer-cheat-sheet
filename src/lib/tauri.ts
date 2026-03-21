@@ -29,6 +29,7 @@ export const api = {
   searchShortcuts: (query: string, toolId?: string) =>
     invoke<Shortcut[]>("search_shortcuts", { query, toolId }),
   recordShown: (shortcutId: number) => invoke<void>("record_shortcut_shown", { shortcutId }),
+  recordShownBatch: (shortcutIds: number[]) => invoke<void>("record_shortcuts_shown", { shortcutIds }),
   getConfig: () => invoke<AppConfig>("get_config"),
   saveConfig: (config: AppConfig) => invoke<void>("save_config", { config }),
 };

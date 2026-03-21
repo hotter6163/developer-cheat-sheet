@@ -5,6 +5,8 @@ mod db;
 
 use commands::shortcuts::DbState;
 use std::sync::Mutex;
+use tauri::Manager;
+use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -53,6 +55,7 @@ pub fn run() {
     }
 
     tauri::Builder::default()
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .manage(DbState(Mutex::new(conn)))
         .invoke_handler(tauri::generate_handler![
             commands::context::get_context,
@@ -61,9 +64,30 @@ pub fn run() {
             commands::shortcuts::get_shortcuts,
             commands::shortcuts::search_shortcuts,
             commands::shortcuts::record_shortcut_shown,
+            commands::shortcuts::record_shortcuts_shown,
             commands::settings::get_config,
             commands::settings::save_config,
         ])
+        .setup(|app| {
+            // Register global hotkey: Hyper+D = Cmd+Ctrl+Alt+Shift+D
+            let shortcut = Shortcut::new(
+                Some(Modifiers::SUPER | Modifiers::CONTROL | Modifiers::ALT | Modifiers::SHIFT),
+                Code::KeyD,
+            );
+
+            app.global_shortcut().on_shortcut(shortcut, |app, _shortcut, _event| {
+                if let Some(window) = app.get_webview_window("main") {
+                    if window.is_visible().unwrap_or(false) {
+                        let _ = window.hide();
+                    } else {
+                        let _ = window.show();
+                        let _ = window.set_focus();
+                    }
+                }
+            })?;
+
+            Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
