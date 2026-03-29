@@ -16,6 +16,15 @@ const bindings = [
     { key: "Ctrl+d / Ctrl+u", action: "Half page down / up" },
     { key: "gg / G", action: "Go to top / bottom" },
   ]},
+  { section: "AI Chat", keys: [
+    { key: "a", action: "Toggle AI chat panel" },
+    { key: "i", action: "Focus input (insert mode)" },
+    { key: "h / l", action: "Switch Chat / History tab" },
+    { key: "j / k", action: "Scroll chat / navigate history" },
+    { key: "Enter", action: "Expand/collapse history entry" },
+    { key: "r", action: "Re-ask selected history" },
+    { key: "d", action: "Delete selected history" },
+  ]},
   { section: "Actions", keys: [
     { key: "/", action: "Focus search" },
     { key: "Esc", action: "Clear search / close" },
@@ -67,7 +76,7 @@ export default function KeybindHelp(props: Props) {
             </div>
           ))}
           <div class="mt-4 pt-3 border-t text-xs" style={{ "border-color": "var(--border)", color: "var(--text-muted)" }}>
-            Global: Hyper+D (Cmd+Ctrl+Alt+Shift+D) to show/hide
+            Launch via Raycast or app launcher
           </div>
         </div>
       </div>

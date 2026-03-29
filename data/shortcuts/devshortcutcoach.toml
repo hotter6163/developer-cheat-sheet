@@ -28,9 +28,9 @@ name = "アクション"
 name_en = "Actions"
 
 [[categories]]
-id = "global"
-name = "グローバル"
-name_en = "Global"
+id = "ai_chat"
+name = "AIチャット"
+name_en = "AI Chat"
 
 [[shortcuts]]
 keys = "j"
@@ -193,9 +193,88 @@ difficulty = 1
 tags = ["help"]
 
 [[shortcuts]]
-keys = "Hyper+D"
-action = "アプリの表示/非表示トグル"
-action_en = "Toggle app visibility"
-category = "global"
+keys = "a"
+action = "AIチャットパネルを開く/閉じる"
+action_en = "Toggle AI chat panel"
+category = "ai_chat"
 difficulty = 1
-tags = ["global", "hotkey", "toggle"]
+tags = ["ai", "chat", "toggle"]
+
+[[shortcuts]]
+keys = "i"
+action = "チャット入力欄にフォーカス (insert mode)"
+action_en = "Focus chat input (insert mode)"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "chat", "input"]
+
+[[shortcuts]]
+keys = "Esc"
+action = "入力欄からフォーカスを外す / パネルを閉じる"
+action_en = "Blur input / close panel"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "chat", "close"]
+
+[[shortcuts]]
+keys = "h"
+action = "チャットタブに切替"
+action_en = "Switch to Chat tab"
+context = "AI Chat"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "chat", "tab"]
+
+[[shortcuts]]
+keys = "l"
+action = "履歴タブに切替"
+action_en = "Switch to History tab"
+context = "AI Chat"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "history", "tab"]
+
+[[shortcuts]]
+keys = "j"
+action = "履歴エントリを下に移動"
+action_en = "Navigate down in history"
+context = "AI Chat History"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "history", "navigate"]
+
+[[shortcuts]]
+keys = "k"
+action = "履歴エントリを上に移動"
+action_en = "Navigate up in history"
+context = "AI Chat History"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "history", "navigate"]
+
+[[shortcuts]]
+keys = "Enter"
+action = "履歴エントリを展開/折りたたみ"
+action_en = "Expand/collapse history entry"
+context = "AI Chat History"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "history", "expand"]
+
+[[shortcuts]]
+keys = "r"
+action = "選択中の履歴を再質問"
+action_en = "Re-ask selected history"
+context = "AI Chat History"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "history", "reask"]
+
+[[shortcuts]]
+keys = "d"
+action = "選択中の履歴を削除"
+action_en = "Delete selected history"
+context = "AI Chat History"
+category = "ai_chat"
+difficulty = 1
+tags = ["ai", "history", "delete"]

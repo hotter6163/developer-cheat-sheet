@@ -216,15 +216,16 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
   };
 
   return (
-    <div class="flex flex-col h-full bg-gray-900 border-l border-gray-700" style="width: 380px;">
+    <div class="flex flex-col h-full border-l" style={{ width: "380px", background: "var(--bg-secondary)", "border-color": "var(--border)" }}>
       {/* Header */}
-      <div class="flex items-center justify-between px-3 py-2 border-b border-gray-700">
-        <h3 class="text-sm font-semibold text-gray-200">AI Assistant</h3>
+      <div class="flex items-center justify-between px-3 py-2 border-b" style={{ "border-color": "var(--border)" }}>
+        <h3 class="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>AI Assistant</h3>
         <div class="flex gap-2">
           <Show when={activeTab() === "chat"}>
             <button
               onClick={clearMessages}
-              class="text-xs text-gray-400 hover:text-gray-200 px-2 py-1 rounded hover:bg-gray-700"
+              class="text-xs px-2 py-1 rounded transition-colors"
+              style={{ color: "var(--text-muted)" }}
               title="Clear chat"
             >
               Clear
@@ -232,8 +233,9 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
           </Show>
           <button
             onClick={props.onClose}
-            class="text-gray-400 hover:text-gray-200 px-2 py-1 rounded hover:bg-gray-700"
-            title="Close (Esc)"
+            class="px-2 py-1 rounded transition-colors"
+            style={{ color: "var(--text-muted)" }}
+            title="Close (q)"
           >
             x
           </button>
@@ -241,13 +243,17 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
       </div>
 
       {/* Tabs */}
-      <div class="flex border-b border-gray-700">
+      <div class="flex border-b" style={{ "border-color": "var(--border)" }}>
         <button
           class={`flex-1 text-xs py-1.5 font-medium transition-colors ${
             activeTab() === "chat"
-              ? "text-blue-400 border-b-2 border-blue-400"
-              : "text-gray-500 hover:text-gray-300"
+              ? "border-b-2"
+              : ""
           }`}
+          style={{
+            color: activeTab() === "chat" ? "var(--accent)" : "var(--text-muted)",
+            "border-color": activeTab() === "chat" ? "var(--accent)" : "transparent",
+          }}
           onClick={() => setActiveTab("chat")}
         >
           Chat
@@ -255,9 +261,13 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
         <button
           class={`flex-1 text-xs py-1.5 font-medium transition-colors ${
             activeTab() === "history"
-              ? "text-blue-400 border-b-2 border-blue-400"
-              : "text-gray-500 hover:text-gray-300"
+              ? "border-b-2"
+              : ""
           }`}
+          style={{
+            color: activeTab() === "history" ? "var(--accent)" : "var(--text-muted)",
+            "border-color": activeTab() === "history" ? "var(--accent)" : "transparent",
+          }}
           onClick={() => setActiveTab("history")}
         >
           History
@@ -269,17 +279,17 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
         {/* Messages */}
         <div ref={chatScrollRef} class="flex-1 overflow-y-auto p-3 space-y-3">
           <Show when={messages().length === 0 && !streaming()}>
-            <div class="text-gray-500 text-sm text-center mt-8">
+            <div class="text-sm text-center mt-8" style={{ color: "var(--text-muted)" }}>
               <p>Selected tool: ask questions about it</p>
               <p class="mt-2 text-xs">Ex: "How do I split panes?"</p>
-              <p class="mt-3 text-xs text-gray-600">i: input | j/k: scroll | h/l: tabs | q: close</p>
+              <p class="mt-3 text-xs" style={{ opacity: 0.6 }}>i: input | j/k: scroll | h/l: tabs | q: close</p>
             </div>
           </Show>
 
           <For each={messages()}>
             {(msg) => (
-              <div class={`text-sm ${msg.role === "user" ? "text-blue-300" : "text-gray-200"}`}>
-                <div class={`text-xs font-semibold mb-1 ${msg.role === "user" ? "text-blue-400" : "text-green-400"}`}>
+              <div class="text-sm" style={{ color: msg.role === "user" ? "var(--accent)" : "var(--text-primary)" }}>
+                <div class="text-xs font-semibold mb-1" style={{ color: msg.role === "user" ? "var(--accent)" : "#2b8a3e" }}>
                   {msg.role === "user" ? "You" : "AI"}
                 </div>
                 <div class="whitespace-pre-wrap break-words">{msg.content}</div>
@@ -289,31 +299,31 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
 
           {/* Streaming response */}
           <Show when={streaming() && currentResponse()}>
-            <div class="text-sm text-gray-200">
-              <div class="text-xs font-semibold mb-1 text-green-400">AI</div>
+            <div class="text-sm" style={{ color: "var(--text-primary)" }}>
+              <div class="text-xs font-semibold mb-1" style={{ color: "#2b8a3e" }}>AI</div>
               <div class="whitespace-pre-wrap break-words">{currentResponse()}</div>
-              <span class="inline-block w-2 h-4 bg-green-400 animate-pulse ml-0.5" />
+              <span class="inline-block w-2 h-4 animate-pulse ml-0.5" style={{ background: "#2b8a3e" }} />
             </div>
           </Show>
 
           {/* Loading */}
           <Show when={streaming() && !currentResponse()}>
-            <div class="text-sm text-gray-400 flex items-center gap-2">
-              <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+            <div class="text-sm flex items-center gap-2" style={{ color: "var(--text-muted)" }}>
+              <div class="w-2 h-2 rounded-full animate-pulse" style={{ background: "#2b8a3e" }} />
               Thinking...
             </div>
           </Show>
 
           {/* Error */}
           <Show when={error()}>
-            <div class="text-sm text-red-400 bg-red-900/30 rounded p-2">
+            <div class="text-sm rounded p-2" style={{ color: "#c92a2a", background: "rgba(201,42,42,0.08)" }}>
               {error()}
             </div>
           </Show>
         </div>
 
         {/* Input */}
-        <div class="border-t border-gray-700 p-3">
+        <div class="border-t p-3" style={{ "border-color": "var(--border)" }}>
           <div class="flex gap-2">
             <textarea
               ref={inputRef}
@@ -321,14 +331,20 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
               onInput={(e) => setInput(e.currentTarget.value)}
               onKeyDown={handleKeyDown}
               placeholder="Type a question... (Enter to send)"
-              class="flex-1 bg-gray-800 text-gray-200 text-sm rounded px-3 py-2 resize-none border border-gray-600 focus:border-blue-500 focus:outline-none"
+              class="flex-1 text-sm rounded px-3 py-2 resize-none focus:outline-none"
+              style={{
+                background: "var(--bg-primary)",
+                color: "var(--text-primary)",
+                border: "1px solid var(--border)",
+              }}
               rows={2}
               disabled={streaming()}
             />
             <button
               onClick={handleSubmit}
               disabled={streaming() || !input().trim()}
-              class="px-3 py-2 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:text-gray-500 text-white text-sm rounded font-medium transition-colors"
+              class="px-3 py-2 text-white text-sm rounded font-medium transition-colors disabled:opacity-40"
+              style={{ background: streaming() || !input().trim() ? "var(--text-muted)" : "var(--accent)" }}
             >
               Send
             </button>
@@ -340,31 +356,31 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
       <Show when={activeTab() === "history"}>
         <div ref={historyScrollRef} class="flex-1 overflow-y-auto p-3">
           <Show when={history().length === 0}>
-            <div class="text-gray-500 text-sm text-center mt-8">
+            <div class="text-sm text-center mt-8" style={{ color: "var(--text-muted)" }}>
               <p>No history yet</p>
-              <p class="mt-2 text-xs text-gray-600">j/k: navigate | Enter: expand | r: re-ask | d: delete</p>
+              <p class="mt-2 text-xs" style={{ opacity: 0.6 }}>j/k: navigate | Enter: expand | r: re-ask | d: delete</p>
             </div>
           </Show>
 
           <For each={history()}>
             {(entry, idx) => (
-              <div class="border-b border-gray-700 py-2" data-history-idx={idx()}>
+              <div class="border-b py-2" style={{ "border-color": "var(--border)" }} data-history-idx={idx()}>
                 <div
-                  class={`cursor-pointer rounded px-2 py-1 ${
-                    selectedIdx() === idx()
-                      ? "bg-gray-700 ring-1 ring-blue-500/50"
-                      : "hover:bg-gray-800"
-                  }`}
+                  class="cursor-pointer rounded px-2 py-1"
+                  style={{
+                    background: selectedIdx() === idx() ? "var(--bg-tertiary)" : "transparent",
+                    "box-shadow": selectedIdx() === idx() ? "inset 2px 0 0 var(--accent)" : "none",
+                  }}
                   onClick={() => {
                     setSelectedIdx(idx());
                     setExpandedId(expandedId() === entry.id ? null : entry.id);
                   }}
                 >
                   <div class="flex justify-between items-start">
-                    <span class="text-sm font-medium text-gray-200">
+                    <span class="text-sm font-medium" style={{ color: "var(--text-primary)" }}>
                       {entry.summary || entry.question.slice(0, 30)}
                     </span>
-                    <span class="text-xs text-gray-500 ml-2 whitespace-nowrap">
+                    <span class="text-xs ml-2 whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
                       {formatDate(entry.created_at)}
                     </span>
                   </div>
@@ -372,19 +388,21 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
 
                 <Show when={expandedId() === entry.id}>
                   <div class="mt-2 px-2 space-y-2">
-                    <div class="text-xs text-blue-400">Question:</div>
-                    <div class="text-sm text-gray-300">{entry.question}</div>
-                    <div class="text-xs text-green-400">Answer:</div>
-                    <div class="text-sm text-gray-200 whitespace-pre-wrap">{entry.answer}</div>
+                    <div class="text-xs" style={{ color: "var(--accent)" }}>Question:</div>
+                    <div class="text-sm" style={{ color: "var(--text-secondary)" }}>{entry.question}</div>
+                    <div class="text-xs" style={{ color: "#2b8a3e" }}>Answer:</div>
+                    <div class="text-sm whitespace-pre-wrap" style={{ color: "var(--text-primary)" }}>{entry.answer}</div>
                     <div class="flex gap-2 mt-2">
                       <button
-                        class="text-xs text-blue-400 hover:text-blue-300"
+                        class="text-xs transition-colors"
+                        style={{ color: "var(--accent)" }}
                         onClick={() => handleReask(entry.question)}
                       >
                         Re-ask
                       </button>
                       <button
-                        class="text-xs text-red-400 hover:text-red-300"
+                        class="text-xs transition-colors"
+                        style={{ color: "#c92a2a" }}
                         onClick={() => handleDelete(entry.id)}
                       >
                         Delete
