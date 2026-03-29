@@ -15,10 +15,20 @@ export interface TerminalContext {
   pane_content: string | null;
   cwd: string | null;
 }
+export interface ChatHistoryEntry {
+  id: number;
+  tool_id: string;
+  question: string;
+  answer: string;
+  summary: string | null;
+  created_at: string;
+}
+
 export interface AppConfig {
-  general: { hotkey: string; language: string; theme: string };
+  general: { language: string; theme: string };
   context: { capture_lines: number };
   cheatsheet: { exclude_mastered: boolean; mastery_threshold: number };
+  llm: { api_key: string | null; model: string };
 }
 
 export const api = {

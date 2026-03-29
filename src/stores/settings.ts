@@ -2,9 +2,10 @@ import { createSignal } from "solid-js";
 import { api, type AppConfig } from "../lib/tauri";
 
 const defaultConfig: AppConfig = {
-  general: { hotkey: "Cmd+Shift+K", language: "ja", theme: "dark" },
+  general: { language: "ja", theme: "dark" },
   context: { capture_lines: 50 },
   cheatsheet: { exclude_mastered: false, mastery_threshold: 0.8 },
+  llm: { api_key: null, model: "claude-sonnet-4-20250514" },
 };
 
 const [config, setConfig] = createSignal<AppConfig>(defaultConfig);

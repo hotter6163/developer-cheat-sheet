@@ -6,11 +6,12 @@ pub struct AppConfig {
     pub general: GeneralConfig,
     pub context: ContextConfig,
     pub cheatsheet: CheatsheetConfig,
+    #[serde(default)]
+    pub llm: LlmConfig,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GeneralConfig {
-    pub hotkey: String,
     pub language: String,
     pub theme: String,
 }
@@ -26,11 +27,25 @@ pub struct CheatsheetConfig {
     pub mastery_threshold: f64,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LlmConfig {
+    pub api_key: Option<String>,
+    pub model: String,
+}
+
+impl Default for LlmConfig {
+    fn default() -> Self {
+        Self {
+            api_key: None,
+            model: "claude-sonnet-4-20250514".to_string(),
+        }
+    }
+}
+
 impl Default for AppConfig {
     fn default() -> Self {
         Self {
             general: GeneralConfig {
-                hotkey: "Cmd+Shift+K".to_string(),
                 language: "ja".to_string(),
                 theme: "dark".to_string(),
             },
@@ -39,6 +54,7 @@ impl Default for AppConfig {
                 exclude_mastered: false,
                 mastery_threshold: 0.8,
             },
+            llm: LlmConfig::default(),
         }
     }
 }

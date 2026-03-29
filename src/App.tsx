@@ -6,6 +6,7 @@ import ToolSidebar from "./components/ToolSidebar";
 import ShortcutGrid from "./components/ShortcutGrid";
 import SettingsPanel from "./components/SettingsPanel";
 import KeybindHelp from "./components/KeybindHelp";
+import ChatPanel from "./components/ChatPanel";
 import { useContext } from "./stores/context";
 import { useShortcuts } from "./stores/shortcuts";
 import { useSettings } from "./stores/settings";
@@ -19,6 +20,7 @@ export default function App() {
   const { config, showSettings, loadConfig, updateConfig, toggleSettings, setShowSettings } = useSettings();
 
   const [showHelp, setShowHelp] = createSignal(false);
+  const [showChat, setShowChat] = createSignal(false);
   const [pendingKey, setPendingKey] = createSignal("");
 
   // Scrollable container ref
@@ -124,8 +126,14 @@ export default function App() {
         toggleSettings();
         break;
       }
+      case "chatToggle": {
+        setShowChat(prev => !prev);
+        break;
+      }
       case "quit": {
-        if (showHelp()) {
+        if (showChat()) {
+          setShowChat(false);
+        } else if (showHelp()) {
           setShowHelp(false);
         } else if (showSettings()) {
           setShowSettings(false);
@@ -203,6 +211,14 @@ export default function App() {
             loading={loadingShortcuts()}
           />
         </div>
+
+        {/* Chat panel */}
+        {showChat() && (
+          <ChatPanel
+            toolId={selectedToolId()}
+            onClose={() => setShowChat(false)}
+          />
+        )}
       </div>
 
       <SettingsPanel
@@ -220,7 +236,7 @@ export default function App() {
       {/* Footer */}
       <div class="px-4 py-1.5 text-xs flex-shrink-0 border-t flex justify-between" style={{ "border-color": "var(--border)", color: "var(--text-muted)", background: "var(--bg-secondary)" }}>
         <span>
-          <span class="keycap text-[10px]">?</span> help | <span class="keycap text-[10px]">/</span> search | <span class="keycap text-[10px]">Esc</span> close
+          <span class="keycap text-[10px]">?</span> help | <span class="keycap text-[10px]">/</span> search | <span class="keycap text-[10px]">a</span> AI chat | <span class="keycap text-[10px]">Esc</span> close
         </span>
         <div class="flex items-center gap-3">
           {pendingKey() && (

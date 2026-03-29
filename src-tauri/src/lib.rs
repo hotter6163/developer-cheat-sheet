@@ -2,11 +2,10 @@ mod commands;
 mod config;
 mod context;
 mod db;
+mod llm;
 
 use commands::shortcuts::DbState;
 use std::sync::Mutex;
-use tauri::Manager;
-use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -55,7 +54,6 @@ pub fn run() {
     }
 
     tauri::Builder::default()
-        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .manage(DbState(Mutex::new(conn)))
         .invoke_handler(tauri::generate_handler![
             commands::context::get_context,
@@ -67,29 +65,14 @@ pub fn run() {
             commands::shortcuts::record_shortcuts_shown,
             commands::settings::get_config,
             commands::settings::save_config,
+            commands::llm::ask_llm,
+            commands::llm::generate_summary,
+            commands::history::save_chat_history,
+            commands::history::get_chat_history,
+            commands::history::update_chat_summary,
+            commands::history::delete_chat_history_entry,
+            commands::history::clear_chat_history,
         ])
-        .setup(|app| {
-            // Register global hotkey: Hyper+D = Cmd+Ctrl+Alt+Shift+D
-            let shortcut = Shortcut::new(
-                Some(Modifiers::SUPER | Modifiers::CONTROL | Modifiers::ALT | Modifiers::SHIFT),
-                Code::KeyD,
-            );
-
-            app.global_shortcut().on_shortcut(shortcut, |app, _shortcut, event| {
-                if event.state == tauri_plugin_global_shortcut::ShortcutState::Pressed {
-                    if let Some(window) = app.get_webview_window("main") {
-                        if window.is_visible().unwrap_or(false) {
-                            let _ = window.hide();
-                        } else {
-                            let _ = window.show();
-                            let _ = window.set_focus();
-                        }
-                    }
-                }
-            })?;
-
-            Ok(())
-        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

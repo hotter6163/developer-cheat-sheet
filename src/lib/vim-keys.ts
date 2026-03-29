@@ -11,6 +11,7 @@ export type VimAction =
   | { type: "searchFocus" }
   | { type: "searchBlur" }
   | { type: "settingsToggle" }
+  | { type: "chatToggle" }
   | { type: "quit" }
   | { type: "help" };
 
@@ -75,6 +76,7 @@ export function createVimKeyHandler(callback: VimCallback) {
       case "G": callback({ type: "scrollBottom" }); e.preventDefault(); break;
       case "/": callback({ type: "searchFocus" }); e.preventDefault(); break;
       case ",": callback({ type: "settingsToggle" }); e.preventDefault(); break;
+      case "a": callback({ type: "chatToggle" }); e.preventDefault(); break;
       case "q": callback({ type: "quit" }); e.preventDefault(); break;
       case "?": callback({ type: "help" }); e.preventDefault(); break;
       case "Escape": callback({ type: "quit" }); e.preventDefault(); break;

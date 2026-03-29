@@ -29,15 +29,6 @@ export default function SettingsPanel(props: Props) {
         </div>
         <div class="flex-1 overflow-y-auto p-4 space-y-6">
           <div>
-            <h3 class="text-xs font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>Hotkey</h3>
-            <div class="flex items-center gap-2">
-              <span class="keycap">{"\u2318"}</span>
-              <span class="keycap">{"\u21E7"}</span>
-              <span class="keycap">K</span>
-              <span class="text-xs" style={{ color: "var(--text-muted)" }}>(Change in Phase 2)</span>
-            </div>
-          </div>
-          <div>
             <h3 class="text-xs font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>Display</h3>
             <label class="flex items-center gap-2 cursor-pointer">
               <input
@@ -52,9 +43,39 @@ export default function SettingsPanel(props: Props) {
               <span class="text-sm" style={{ color: "var(--text-primary)" }}>Hide mastered shortcuts</span>
             </label>
           </div>
-          <div style={{ opacity: "0.5" }}>
-            <h3 class="text-xs font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>LLM (Phase 2)</h3>
-            <span class="text-sm" style={{ color: "var(--text-muted)" }}>Coming in Phase 2</span>
+          <div>
+            <h3 class="text-xs font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>LLM</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>API Key</label>
+                <input
+                  type="password"
+                  value={localConfig().llm.api_key ?? ""}
+                  onInput={(e) => setLocalConfig(c => ({
+                    ...c,
+                    llm: { ...c.llm, api_key: (e.target as HTMLInputElement).value || null }
+                  }))}
+                  placeholder="sk-ant-..."
+                  class="w-full px-2 py-1.5 text-sm rounded border"
+                  style={{ background: "var(--bg-primary)", color: "var(--text-primary)", "border-color": "var(--border)" }}
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1" style={{ color: "var(--text-muted)" }}>Model</label>
+                <select
+                  value={localConfig().llm.model}
+                  onChange={(e) => setLocalConfig(c => ({
+                    ...c,
+                    llm: { ...c.llm, model: (e.target as HTMLSelectElement).value }
+                  }))}
+                  class="w-full px-2 py-1.5 text-sm rounded border"
+                  style={{ background: "var(--bg-primary)", color: "var(--text-primary)", "border-color": "var(--border)" }}
+                >
+                  <option value="claude-sonnet-4-20250514">Claude Sonnet 4</option>
+                  <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
         <div class="flex justify-end gap-2 px-4 py-3 border-t" style={{ "border-color": "var(--border)", background: "var(--bg-secondary)" }}>

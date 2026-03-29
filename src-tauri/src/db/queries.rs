@@ -122,6 +122,84 @@ pub fn record_shown(conn: &Connection, shortcut_id: i64) -> rusqlite::Result<()>
     Ok(())
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ChatHistoryEntry {
+    pub id: i64,
+    pub tool_id: String,
+    pub question: String,
+    pub answer: String,
+    pub summary: Option<String>,
+    pub created_at: String,
+}
+
+pub fn insert_chat_history(
+    conn: &Connection,
+    tool_id: &str,
+    question: &str,
+    answer: &str,
+    summary: Option<&str>,
+) -> rusqlite::Result<i64> {
+    conn.execute(
+        "INSERT INTO chat_history (tool_id, question, answer, summary) VALUES (?1, ?2, ?3, ?4)",
+        params![tool_id, question, answer, summary],
+    )?;
+    Ok(conn.last_insert_rowid())
+}
+
+pub fn get_chat_history(
+    conn: &Connection,
+    tool_id: Option<&str>,
+    limit: i64,
+) -> rusqlite::Result<Vec<ChatHistoryEntry>> {
+    let map_row = |row: &rusqlite::Row| -> rusqlite::Result<ChatHistoryEntry> {
+        Ok(ChatHistoryEntry {
+            id: row.get(0)?,
+            tool_id: row.get(1)?,
+            question: row.get(2)?,
+            answer: row.get(3)?,
+            summary: row.get(4)?,
+            created_at: row.get(5)?,
+        })
+    };
+
+    if let Some(tid) = tool_id {
+        let mut stmt = conn.prepare(
+            "SELECT id, tool_id, question, answer, summary, created_at
+             FROM chat_history WHERE tool_id = ?1
+             ORDER BY created_at DESC LIMIT ?2"
+        )?;
+        let entries = stmt.query_map(params![tid, limit], map_row)?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(entries)
+    } else {
+        let mut stmt = conn.prepare(
+            "SELECT id, tool_id, question, answer, summary, created_at
+             FROM chat_history ORDER BY created_at DESC LIMIT ?1"
+        )?;
+        let entries = stmt.query_map(params![limit], map_row)?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(entries)
+    }
+}
+
+pub fn update_chat_summary(conn: &Connection, id: i64, summary: &str) -> rusqlite::Result<()> {
+    conn.execute(
+        "UPDATE chat_history SET summary = ?1 WHERE id = ?2",
+        params![summary, id],
+    )?;
+    Ok(())
+}
+
+pub fn delete_chat_history_entry(conn: &Connection, id: i64) -> rusqlite::Result<()> {
+    conn.execute("DELETE FROM chat_history WHERE id = ?1", params![id])?;
+    Ok(())
+}
+
+pub fn clear_chat_history(conn: &Connection) -> rusqlite::Result<()> {
+    conn.execute("DELETE FROM chat_history", [])?;
+    Ok(())
+}
+
 pub fn record_shown_batch(conn: &Connection, shortcut_ids: &[i64]) -> rusqlite::Result<()> {
     let tx = conn.unchecked_transaction()?;
     for id in shortcut_ids {

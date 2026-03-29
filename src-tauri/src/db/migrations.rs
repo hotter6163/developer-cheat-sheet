@@ -41,5 +41,19 @@ pub fn run_migrations(conn: &Connection) -> rusqlite::Result<()> {
             content='shortcuts', content_rowid='id'
         );
     ").ok();
+
+    conn.execute_batch("
+        CREATE TABLE IF NOT EXISTS chat_history (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            tool_id TEXT NOT NULL,
+            question TEXT NOT NULL,
+            answer TEXT NOT NULL,
+            summary TEXT,
+            created_at DATETIME DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_chat_history_tool ON chat_history(tool_id);
+        CREATE INDEX IF NOT EXISTS idx_chat_history_created ON chat_history(created_at DESC);
+    ")?;
+
     Ok(())
 }
