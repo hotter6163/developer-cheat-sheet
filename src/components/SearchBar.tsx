@@ -31,7 +31,6 @@ export default function SearchBar(props: Props) {
         onInput={handleInput}
         class="flex-1 bg-transparent outline-none text-sm"
         style={{ color: "var(--text-primary)" }}
-        autofocus
       />
       <span class="text-xs px-2 py-0.5 rounded" style={{ background: "var(--accent)", color: "#ffffff", "font-weight": "600" }}>
         {props.detectedTool}

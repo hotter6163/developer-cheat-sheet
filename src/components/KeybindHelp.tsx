@@ -1,4 +1,4 @@
-import { Show } from "solid-js";
+import { Show, onMount, onCleanup, createEffect } from "solid-js";
 
 interface Props {
   show: boolean;
@@ -35,6 +35,36 @@ const bindings = [
 ];
 
 export default function KeybindHelp(props: Props) {
+  let scrollRef: HTMLDivElement | undefined;
+
+  const handleKey = (e: KeyboardEvent) => {
+    if (!props.show) return;
+
+    switch (e.key) {
+      case "j":
+        scrollRef?.scrollBy({ top: 80, behavior: "smooth" });
+        break;
+      case "k":
+        scrollRef?.scrollBy({ top: -80, behavior: "smooth" });
+        break;
+      case "G":
+        scrollRef?.scrollTo({ top: scrollRef.scrollHeight, behavior: "smooth" });
+        break;
+      case "Escape":
+      case "q":
+      case "?":
+        props.onClose();
+        break;
+      default:
+        return; // Don't stop propagation for unhandled keys
+    }
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  onMount(() => window.addEventListener("keydown", handleKey, true));
+  onCleanup(() => window.removeEventListener("keydown", handleKey, true));
+
   return (
     <Show when={props.show}>
       <div
@@ -43,6 +73,7 @@ export default function KeybindHelp(props: Props) {
         onClick={props.onClose}
       >
         <div
+          ref={scrollRef}
           class="rounded-lg p-6 max-w-lg w-full mx-4 max-h-[80vh] overflow-y-auto"
           style={{ background: "var(--bg-primary)", border: "1px solid var(--border)" }}
           onClick={(e) => e.stopPropagation()}

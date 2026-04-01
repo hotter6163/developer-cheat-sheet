@@ -161,6 +161,7 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
 
   onMount(() => {
     window.addEventListener("keydown", handleVimKey, true); // capture phase
+    inputRef?.focus();
   });
 
   onCleanup(() => {
@@ -194,8 +195,13 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
     await ask(props.toolId, question);
   };
 
+  let composing = false;
+
+  const handleCompositionStart = () => { composing = true; };
+  const handleCompositionEnd = () => { composing = false; };
+
   const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && e.shiftKey && !composing) {
       e.preventDefault();
       handleSubmit();
     }
@@ -329,8 +335,10 @@ const ChatPanel: Component<ChatPanelProps> = (props) => {
               ref={inputRef}
               value={input()}
               onInput={(e) => setInput(e.currentTarget.value)}
+              onCompositionStart={handleCompositionStart}
+              onCompositionEnd={handleCompositionEnd}
               onKeyDown={handleKeyDown}
-              placeholder="Type a question... (Enter to send)"
+              placeholder="Type a question... (Shift+Enter to send)"
               class="flex-1 text-sm rounded px-3 py-2 resize-none focus:outline-none"
               style={{
                 background: "var(--bg-primary)",
